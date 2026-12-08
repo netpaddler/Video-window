@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Video Window test page</title>
+  <style>
+    html, body { margin: 0; }
+    body { font-family: Georgia, "Times New Roman", serif; background: #f4f1ea; color: #1c1915; }
+    header { background: #e23d2b; color: #fff; padding: 18px 24px; }
+    header h1 { margin: 0; font-size: 28px; }
+    main { max-width: 880px; margin: 0 auto; padding: 24px 24px 48px; }
+    .player-shell { position: relative; width: 640px; background: #111; border: 4px solid #c81d25; }
+    .stage { position: relative; }
+    .stage video { display: block; width: 100%; height: auto; background: #000; }
+    .custom-controls {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+      background: rgba(200, 29, 37, 0.94); color: #fff;
+      font: 700 14px/1 system-ui, sans-serif; padding: 10px 12px;
+    }
+    .small-wrap { margin-top: 28px; }
+    .small-wrap p, h2 { font-family: system-ui, sans-serif; }
+    iframe { width: 420px; height: 236px; border: 4px solid #1d4e89; background: #111; }
+    .spacer { height: 1600px; padding-top: 24px; font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <header><h1 id="page-title">PAGE CONTENT — not theater</h1></header>
+  <main id="main">
+    <p id="blurb">This page is taller than the window so exit can prove scroll position and that the header comes back.</p>
+    <div class="player-shell" id="player-shell" data-video-player style="outline: 3px dashed #0a0;">
+      <div class="stage" id="stage">
+        <video id="main-video" src="media/wide.mp4" autoplay muted loop playsinline preload="auto"></video>
+      </div>
+      <div class="custom-controls" id="custom-controls">CUSTOM CONTROLS</div>
+    </div>
+    <div class="small-wrap" id="small-wrap">
+      <p>Smaller paused video. Video Window should leave it alone.</p>
+      <video id="small-video" src="media/small.mp4" muted playsinline preload="auto" width="200" height="150"></video>
+    </div>
+    <h2>Same-origin iframe</h2>
+    <iframe id="inner-frame" src="iframe.html" title="Nested video" allow="autoplay"></iframe>
+    <div class="spacer" id="bottom-marker">END OF PAGE</div>
+  </main>
+  <script>
+    for (const video of document.querySelectorAll("video[autoplay]")) video.play().catch(() => {});
+  </script>
+</body>
+</html>

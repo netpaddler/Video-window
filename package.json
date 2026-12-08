@@ -1,0 +1,14 @@
+{
+  "name": "video-window",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "media": "bash scripts/make-media.sh",
+    "icons": "python3 scripts/make-icons.py",
+    "verify": "xvfb-run -a node tests/verify.mjs",
+    "zip": "bash scripts/package.sh"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
+}

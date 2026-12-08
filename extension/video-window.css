@@ -1,0 +1,142 @@
+/* Injected on demand. Inert until Video Window adds these classes.
+   Inline styles in content.js repeat the geometry so open shadow trees,
+   which document CSS cannot reach, still fill the viewport. */
+
+html.vw-on,
+html.vw-on body {
+  overflow: hidden !important;
+  scrollbar-width: none !important;
+  overscroll-behavior: none !important;
+}
+
+html.vw-on::-webkit-scrollbar,
+html.vw-on body::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+/* Ancestors that would trap position:fixed (transform, filter, contain, …). */
+.vw-lift {
+  transform: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  perspective: none !important;
+  contain: none !important;
+  will-change: auto !important;
+  content-visibility: visible !important;
+  opacity: 1 !important;
+  clip-path: none !important;
+  mask: none !important;
+  mix-blend-mode: normal !important;
+}
+
+.vw-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483646 !important;
+  background: #000 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  transform: none !important;
+}
+
+/*
+  Stretch with top/left/right/bottom rather than 100vw/100vh.
+  Viewport-percentage units include the classic scrollbar gutter.
+*/
+.vw-max {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 2147483647 !important;
+  background: #000 !important;
+  box-sizing: border-box !important;
+  pointer-events: auto !important;
+  overflow: hidden !important;
+  display: block !important;
+}
+
+.vw-max-flow {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+}
+
+video.vw-max {
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #000 !important;
+}
+
+.vw-max-box:not(.vw-max-flow) .vw-fill {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+}
+
+.vw-max-flow > .vw-fill,
+.vw-max-flow > video {
+  position: relative !important;
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+.vw-max-flow .vw-fill {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+.vw-max-box:not(.vw-max-flow) video {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.vw-max-box video {
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #000 !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+}
