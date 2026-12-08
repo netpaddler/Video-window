@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>In-flow controls</title>
+  <style>
+    html, body { margin: 0; background: #f4f1ea; color: #1c1915; font-family: system-ui, sans-serif; }
+    header { background: #0b7a4b; color: #fff; padding: 16px 20px; }
+    header h1 { margin: 0; font-size: 22px; }
+    main { padding: 20px; }
+    #flow-shell { width: 640px; background: #111; }
+    #flow-video { display: block; width: 100%; height: auto; background: #000; }
+    #flow-controls {
+      background: #14b86a; color: #042; font: 700 16px/1 system-ui, sans-serif; padding: 14px 12px;
+    }
+  </style>
+</head>
+<body>
+  <header><h1 id="page-title">IN-FLOW CONTROLS</h1></header>
+  <main>
+    <div id="flow-shell" class="player-shell" style="outline: 3px dashed #0a0;">
+      <video id="flow-video" src="media/wide.mp4" autoplay muted loop playsinline preload="auto"></video>
+      <div id="flow-controls" class="controls">IN-FLOW CONTROLS</div>
+    </div>
+  </main>
+  <script>
+    document.getElementById("flow-video").play().catch(() => {});
+  </script>
+</body>
+</html>

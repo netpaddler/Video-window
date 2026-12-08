@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bare video</title>
+  <style>
+    html, body { margin: 0; background: #f4f1ea; color: #1c1915; font-family: system-ui, sans-serif; }
+    header { background: #e23d2b; color: #fff; padding: 16px 20px; }
+    header h1 { margin: 0; font-size: 22px; }
+    main { padding: 20px; }
+  </style>
+</head>
+<body>
+  <header><h1 id="page-title">BARE VIDEO — no native controls yet</h1></header>
+  <main>
+    <video id="bare" src="media/wide.mp4" width="640" height="360" autoplay muted loop playsinline preload="auto"></video>
+  </main>
+  <script>
+    document.getElementById("bare").play().catch(() => {});
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Video Window",
+  "version": "1.0.0",
+  "description": "Make any HTML5 video fill the browser viewport and refit as the window resizes.",
+  "minimum_chrome_version": "109",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "Toggle Video Window (Alt+Shift+V)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-video-window": {
+      "suggested_key": {
+        "default": "Alt+Shift+V",
+        "mac": "Alt+Shift+V"
+      },
+      "description": "Toggle Video Window for the video on this page"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "video-window@video-window.addon",
+      "strict_min_version": "128.0"
+    }
+  }
+}

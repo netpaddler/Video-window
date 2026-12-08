@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Transformed ancestor</title>
+  <style>
+    html, body { margin: 0; background: #f4f1ea; color: #1c1915; font-family: system-ui, sans-serif; }
+    header { background: #0b7a4b; color: #fff; padding: 16px 20px; }
+    header h1 { margin: 0; font-size: 22px; }
+    main { padding: 20px; }
+    .player-shell { position: relative; width: 640px; background: #111; border: 4px solid #0b7a4b; }
+    .stage video { display: block; width: 100%; height: auto; background: #000; }
+    .custom-controls {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+      background: #0b7a4b; color: #fff; font: 700 14px/1 system-ui, sans-serif; padding: 10px 12px;
+    }
+  </style>
+</head>
+<body>
+  <header><h1 id="page-title">TRANSFORM TRAP</h1></header>
+  <main id="main">
+    <div id="trap" style="transform: translateZ(0); width: 100%;">
+      <div class="player-shell" id="player-shell" style="outline: 3px dashed #0a0;">
+        <div class="stage" id="stage">
+          <video id="main-video" src="media/wide.mp4" autoplay muted loop playsinline preload="auto"></video>
+        </div>
+        <div class="custom-controls" id="custom-controls">TRAPPED CONTROLS</div>
+      </div>
+    </div>
+  </main>
+  <script>
+    document.getElementById("main-video").play().catch(() => {});
+  </script>
+</body>
+</html>

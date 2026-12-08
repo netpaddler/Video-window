@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shadow player</title>
+  <style>
+    html, body { margin: 0; background: #f4f1ea; color: #1c1915; font-family: system-ui, sans-serif; }
+    header { background: #6a4cff; color: #fff; padding: 16px 20px; }
+    header h1 { margin: 0; font-size: 22px; }
+    main { padding: 20px; }
+  </style>
+</head>
+<body>
+  <header><h1 id="page-title">SHADOW DOM PLAYER</h1></header>
+  <main><div id="host"></div></main>
+  <script>
+    const root = document.getElementById("host").attachShadow({ mode: "open" });
+    root.innerHTML = `
+      <style>
+        .shell { position: relative; width: 480px; background: #111; border: 4px solid #6a4cff; }
+        video { display: block; width: 100%; height: auto; background: #000; }
+        .bar {
+          position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+          background: #6a4cff; color: #fff; font: 700 14px/1 system-ui, sans-serif; padding: 8px 10px;
+        }
+      </style>
+      <div class="shell" id="shadow-shell" data-video-player>
+        <video id="shadow-video" src="media/wide.mp4" autoplay muted loop playsinline preload="auto"></video>
+        <div class="bar" id="shadow-controls">SHADOW CONTROLS</div>
+      </div>`;
+    root.getElementById("shadow-video").play().catch(() => {});
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Iframe embedder</title>
+  <style>
+    html, body { margin: 0; background: #f4f1ea; color: #1c1915; font-family: system-ui, sans-serif; }
+    header { background: #1d4e89; color: #fff; padding: 16px 20px; }
+    header h1 { margin: 0; font-size: 22px; }
+    main { padding: 20px; }
+    iframe { width: 480px; height: 270px; border: 4px solid #1d4e89; background: #111; }
+  </style>
+</head>
+<body>
+  <header><h1 id="page-title">EMBEDDER — video lives in the iframe</h1></header>
+  <main>
+    <iframe id="only-frame" src="iframe.html?label=IFRAME%20VIDEO" title="Only video" allow="autoplay"></iframe>
+  </main>
+</body>
+</html>
