@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>YouTube player repro</title>
+  <style>
+    html, body { margin: 0; background: #0f0f0f; color: #fff; font-family: Roboto, system-ui, sans-serif; }
+    #masthead {
+      position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 2000;
+      background: #212121; display: flex; align-items: center; padding: 0 16px; font-weight: 700;
+    }
+    #flexy { padding-top: 56px; }
+    #columns { display: flex; }
+    #primary { flex: 1; }
+    #flexy:not(.theater) #player { width: 640px; margin: 12px 0 0 16px; }
+    #flexy.theater #player { width: 100%; margin: 0; }
+    /* YouTube's player box is position:absolute and often has a transform,
+       which traps position:fixed and stacks under a full-viewport backdrop. */
+    #player-container {
+      position: absolute;
+      transform: translateZ(0);
+      z-index: 1;
+      width: 100%;
+    }
+    #player-container-inner, #player-container-outer, #container { position: relative; }
+    ytd-player, #ytd-player { display: block; overflow: hidden; }
+    #movie_player {
+      position: relative;
+      background: #000;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .html5-video-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 10;
+    }
+    video.video-stream {
+      position: absolute;
+      object-fit: contain;
+      background: #000;
+    }
+    .ytp-gradient-bottom {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 80px; z-index: 40;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+      pointer-events: none;
+    }
+    .ytp-chrome-bottom {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 60;
+      height: 48px; display: flex; align-items: center; padding: 0 12px;
+      background: rgba(180, 16, 16, 0.92); font-weight: 700;
+    }
+    #below { padding: 16px; color: #aaa; }
+  </style>
+</head>
+<body>
+  <div id="masthead">YOUTUBE MASTHEAD</div>
+  <ytd-watch-flexy id="flexy">
+    <div id="columns">
+      <div id="primary">
+        <div id="player" class="style-scope ytd-watch-flexy">
+          <div id="player-container-outer">
+            <div id="player-container-inner">
+              <div id="player-container">
+                <ytd-player id="ytd-player">
+                  <div id="container" class="style-scope ytd-player">
+                    <div id="movie_player" class="html5-video-player">
+                      <div class="html5-video-container">
+                        <video id="yt-video" class="video-stream html5-main-video" src="media/wide.mp4" autoplay muted loop playsinline preload="auto" style="width: 640px; height: 360px; left: 0px; top: 0px;"></video>
+                      </div>
+                      <div class="ytp-gradient-bottom"></div>
+                      <div class="ytp-chrome-bottom" id="yt-controls">YT CONTROLS</div>
+                    </div>
+                  </div>
+                </ytd-player>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="below">Watch page below the player. Mode: <span id="mode-label"></span></div>
+      </div>
+    </div>
+  </ytd-watch-flexy>
+  <script>
+    const theater = new URLSearchParams(location.search).get("mode") === "theater";
+    const flexy = document.getElementById("flexy");
+    if (theater) flexy.classList.add("theater");
+    document.getElementById("mode-label").textContent = theater ? "theater" : "default";
+    const video = document.getElementById("yt-video");
+    const container = document.querySelector(".html5-video-container");
+    // YouTube's player measures on resize, then writes non-important inline
+    // geometry. A stale negative top plus overflow:hidden on the container
+    // hides the picture and leaves the black player.
+    function spoil() {
+      if (!document.documentElement.classList.contains("vw-on")) return;
+      container.removeAttribute("style");
+      video.style.cssText = "width: 640px; height: 360px; left: 0px; top: -360px;";
+    }
+    window.addEventListener("resize", () => {
+      requestAnimationFrame(spoil);
+    });
+    video.play().catch(() => {});
+  </script>
+</body>
+</html>

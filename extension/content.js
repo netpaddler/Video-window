@@ -28,6 +28,7 @@
       video: null,
       kind: null,
       flow: false,
+      youtube: false,
       style: null,
       htmlStyle: null,
       controls: null,
@@ -170,7 +171,11 @@
     const scrollX = window.scrollX;
     const scrollY = window.scrollY;
     const wasPlaying = Boolean(video && !video.paused && !video.ended);
-    const flow = kind === "video" && target !== video && hasInFlowChrome(target, video);
+    const youtube = isYouTubePlayer(target);
+    // YouTube lays the picture out with absolute pixel geometry. Flexing
+    // #movie_player collapses .html5-video-container and the black player
+    // chrome is all that remains.
+    const flow = !youtube && kind === "video" && target !== video && hasInFlowChrome(target, video);
 
     state.htmlStyle = document.documentElement.getAttribute("style");
     document.documentElement.classList.add("vw-on");
@@ -180,7 +185,7 @@
     const lifts = liftAncestors(target);
     const style = target.getAttribute("style");
     const fills = kind === "video" && target !== video ? markFillers(target, video, flow) : [];
-    const inner = kind === "video" && video && video !== target ? styleInnerVideo(video, flow) : null;
+    const inner = kind === "video" && video && video !== target ? rememberInner(video) : null;
 
     target.classList.add("vw-max");
     if (target instanceof HTMLVideoElement) target.classList.add("vw-max-video");
@@ -207,6 +212,7 @@
     state.video = video;
     state.kind = kind;
     state.flow = flow;
+    state.youtube = youtube;
     state.style = style;
     state.controls = controls;
     state.controlsTouched = controlsTouched;
@@ -217,10 +223,29 @@
     state.scrollX = scrollX;
     state.scrollY = scrollY;
 
-    if (!coversViewport(target)) moveToRoot(target);
+    reveal(target);
     watch(target);
+    // Players such as YouTube measure on resize and then rewrite the video's
+    // inline top/width. Re-pin after that write.
     window.dispatchEvent(new Event("resize"));
+    requestAnimationFrame(() => reveal(target));
     if (wasPlaying && video.paused) video.play().catch(() => {});
+  }
+
+  function isYouTubePlayer(target) {
+    return target instanceof Element && Boolean(target.matches?.("#movie_player, .html5-video-player"));
+  }
+
+  function reveal(target) {
+    if (!state.active || state.target !== target) return;
+    enforceTarget(target, state.flow);
+    for (const fill of state.fills) applyFill(fill.el, state.flow);
+    if (state.youtube && state.video) pinYouTubeVideo(state.video, target);
+    else if (state.inner) styleInnerVideo(state.inner.el, state.flow);
+    if (!coversViewport(target)) moveToRoot(target);
+    // A fixed player can still paint under the backdrop when an ancestor
+    // (ytd-app, a transformed player box) is a lower stacking context.
+    if (!state.moved && backdropCovers(target)) moveToRoot(target);
   }
 
   function moveToRoot(target) {
@@ -232,6 +257,8 @@
     state.placeholder = placeholder;
     state.moved = true;
     enforceTarget(target, state.flow);
+    for (const fill of state.fills) applyFill(fill.el, state.flow);
+    if (state.youtube && state.video) pinYouTubeVideo(state.video, target);
   }
 
   function enforceTarget(el, flow) {
@@ -263,6 +290,7 @@
     setImportant(el, "border-bottom-width", "0px");
     setImportant(el, "border-left-width", "0px");
     setImportant(el, "transform", "none");
+    setImportant(el, "aspect-ratio", "auto");
     setImportant(el, "z-index", "2147483647");
     setImportant(el, "background-color", "rgb(0, 0, 0)");
     setImportant(el, "opacity", "1");
@@ -302,39 +330,101 @@
     return { el: video, style: saved };
   }
 
+  function rememberInner(video) {
+    return { el: video, style: video.getAttribute("style") };
+  }
+
   function markFillers(container, video, flow) {
     const marked = [];
     let node = parentElement(video);
     while (node && node !== container) {
       const saved = node.getAttribute("style");
       node.classList.add("vw-fill");
-      if (flow) {
-        setImportant(node, "position", "relative");
-        setImportant(node, "flex", "1 1 0%");
-        setImportant(node, "min-height", "0px");
-        setImportant(node, "min-width", "0px");
-        setImportant(node, "width", "100%");
-        setImportant(node, "display", "flex");
-        setImportant(node, "flex-direction", "column");
-      } else {
-        setImportant(node, "position", "absolute");
-        setImportant(node, "top", "0px");
-        setImportant(node, "right", "0px");
-        setImportant(node, "bottom", "0px");
-        setImportant(node, "left", "0px");
-        setImportant(node, "width", "100%");
-        setImportant(node, "height", "100%");
-        setImportant(node, "max-width", "none");
-        setImportant(node, "max-height", "none");
-        setImportant(node, "margin-top", "0px");
-        setImportant(node, "margin-right", "0px");
-        setImportant(node, "margin-bottom", "0px");
-        setImportant(node, "margin-left", "0px");
-      }
+      applyFill(node, flow);
       marked.push({ el: node, style: saved });
       node = parentElement(node);
     }
     return marked;
+  }
+
+  function applyFill(el, flow) {
+    if (flow) {
+      setImportant(el, "position", "relative");
+      setImportant(el, "flex", "1 1 0%");
+      setImportant(el, "min-height", "0px");
+      setImportant(el, "min-width", "0px");
+      setImportant(el, "width", "100%");
+      setImportant(el, "display", "flex");
+      setImportant(el, "flex-direction", "column");
+      return;
+    }
+    setImportant(el, "position", "absolute");
+    setImportant(el, "top", "0px");
+    setImportant(el, "right", "0px");
+    setImportant(el, "bottom", "0px");
+    setImportant(el, "left", "0px");
+    setImportant(el, "width", "100%");
+    setImportant(el, "height", "100%");
+    setImportant(el, "max-width", "none");
+    setImportant(el, "max-height", "none");
+    setImportant(el, "margin-top", "0px");
+    setImportant(el, "margin-right", "0px");
+    setImportant(el, "margin-bottom", "0px");
+    setImportant(el, "margin-left", "0px");
+    // YouTube's container is overflow:hidden and often height:0 until the
+    // player script runs. A hidden overflow plus a collapsed box clips the
+    // video completely, which is the black watch page.
+    setImportant(el, "overflow", "visible");
+  }
+
+  function pinYouTubeVideo(video, player) {
+    const rect = player.getBoundingClientRect();
+    const width = Math.max(2, Math.round(rect.width));
+    const height = Math.max(2, Math.round(rect.height));
+    setImportant(video, "position", "absolute");
+    setImportant(video, "top", "0px");
+    setImportant(video, "left", "0px");
+    setImportant(video, "right", "auto");
+    setImportant(video, "bottom", "auto");
+    setImportant(video, "width", `${width}px`);
+    setImportant(video, "height", `${height}px`);
+    setImportant(video, "max-width", "none");
+    setImportant(video, "max-height", "none");
+    setImportant(video, "min-width", "0px");
+    setImportant(video, "min-height", "0px");
+    setImportant(video, "margin-top", "0px");
+    setImportant(video, "margin-right", "0px");
+    setImportant(video, "margin-bottom", "0px");
+    setImportant(video, "margin-left", "0px");
+    setImportant(video, "transform", "none");
+    setImportant(video, "object-fit", "contain");
+    setImportant(video, "object-position", "center center");
+    setImportant(video, "background-color", "rgb(0, 0, 0)");
+  }
+
+  function backdropCovers(target) {
+    const backdrop = state.backdrop;
+    if (!backdrop || !backdrop.isConnected) return false;
+    backdrop.style.setProperty("pointer-events", "auto", "important");
+    const hit = document.elementFromPoint(Math.floor(window.innerWidth / 2), Math.floor(window.innerHeight / 2));
+    backdrop.style.setProperty("pointer-events", "none", "important");
+    inlineMemory.get(backdrop)?.set("pointer-events", "none");
+    if (!hit || hit === backdrop) return true;
+    return !hitBelongsTo(target, hit);
+  }
+
+  function hitBelongsTo(target, hit) {
+    if (hit === target || target.contains(hit)) return true;
+    // elementFromPoint stops at a shadow host, so a player inside an open
+    // shadow root looks like a hit on the host.
+    let node = target;
+    while (node) {
+      if (node === hit) return true;
+      const root = node.getRootNode?.();
+      if (root instanceof ShadowRoot) node = root.host;
+      else node = node.parentElement;
+    }
+    return false;
   }
 
   function pinBackdrop(el) {
@@ -343,7 +433,7 @@
     setImportant(el, "right", "0px");
     setImportant(el, "bottom", "0px");
     setImportant(el, "left", "0px");
-    setImportant(el, "z-index", "2147483646");
+    setImportant(el, "z-index", "2147483000");
     setImportant(el, "background-color", "rgb(0, 0, 0)");
     setImportant(el, "pointer-events", "none");
     setImportant(el, "margin-top", "0px");
@@ -369,8 +459,12 @@
         ["opacity", "1"],
         ["clip-path", "none"],
         ["mix-blend-mode", "normal"],
-        ["overflow", "hidden"],
-        ["scrollbar-width", "none"],
+        ["isolation", "auto"],
+        // Sit the whole ancestor chain above the backdrop. position:relative
+        // does not trap position:fixed; transform/contain/filter do, and those
+        // are cleared above.
+        ["position", "relative"],
+        ["z-index", "2147483600"],
       ]) {
         setImportant(node, prop, value);
       }
@@ -394,15 +488,7 @@
           resetPosted = false;
         });
       }
-      if (!target.classList.contains("vw-max")) target.classList.add("vw-max");
-      enforceTarget(target, state.flow);
-      if (state.inner) styleInnerVideo(state.inner.el, state.flow);
-      for (const fill of state.fills) {
-        // Re-pin fillers without capturing a new "original" style.
-        if (state.flow) setImportant(fill.el, "flex", "1 1 0%");
-        else setImportant(fill.el, "position", "absolute");
-      }
-      if (!coversViewport(target)) moveToRoot(target);
+      reveal(target);
     };
     state.onResize = apply;
     window.addEventListener("resize", apply);
@@ -411,6 +497,9 @@
     state.observer.observe(target, { attributes: true, attributeFilter: ["class", "style"] });
     if (state.video && state.video !== target) {
       state.observer.observe(state.video, { attributes: true, attributeFilter: ["style", "class"] });
+    }
+    for (const fill of state.fills) {
+      state.observer.observe(fill.el, { attributes: true, attributeFilter: ["style", "class"] });
     }
     if (window.ResizeObserver) {
       state.resizeObserver = new ResizeObserver(apply);
@@ -556,7 +645,10 @@
 
   function chooseTarget(video) {
     const known = closestMatching(video, KNOWN_PLAYER);
-    if (known && acceptable(known, video)) return known;
+    // A known player is the right target even when YouTube theater mode has
+    // already stretched it across the viewport. Rejecting it as "the whole
+    // page" leaves the black player chrome in front of a clipped <video>.
+    if (known && known !== document.body && known !== document.documentElement) return known;
 
     let best = video;
     let node = parentElement(video);
@@ -576,11 +668,6 @@
       depth += 1;
     }
     return best;
-  }
-
-  function acceptable(el, video) {
-    if (el === document.body || el === document.documentElement) return false;
-    return isTightWrapper(el, video) || !isMostlyPage(el, video);
   }
 
   function closestMatching(node, selectors) {

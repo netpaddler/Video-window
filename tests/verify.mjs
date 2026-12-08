@@ -655,6 +655,77 @@ async function main() {
     const bareControlsAfter = await page.evaluate(() => document.getElementById("bare").controls);
     assert(bareControlsAfter === false, "bare-controls-restored", bareControlsAfter);
 
+    for (const mode of ["default", "theater"]) {
+      const query = mode === "theater" ? "?mode=theater" : "";
+      await page.goto(`http://127.0.0.1:${port}/youtube.html${query}`, { waitUntil: "domcontentloaded" });
+      await resizeTo(page, 1280, 720);
+      await waitPlaying(page, "#yt-video");
+      const beforePlayer = await page.evaluate(() => {
+        const player = document.getElementById("movie_player");
+        const video = document.getElementById("yt-video");
+        return {
+          parent: player.parentElement.id,
+          playerStyle: player.getAttribute("style"),
+          videoStyle: video.getAttribute("style"),
+          width: Math.round(player.getBoundingClientRect().width),
+          trap: document.getElementById("player-container").getAttribute("style"),
+        };
+      });
+      assert(mode === "theater" ? beforePlayer.width > 1000 : beforePlayer.width < 800, `youtube-${mode}-starting-width`, beforePlayer);
+      await enter(page, worker);
+      await page.waitForTimeout(250);
+      const live = await measure(page, "#movie_player");
+      assertFills(`youtube-${mode}`, live);
+      assert(live.fit === "contain" && live.paused === false, `youtube-${mode}-playing`, live);
+      const placed = await page.evaluate(() => {
+        const video = document.getElementById("yt-video");
+        const rect = video.getBoundingClientRect();
+        const hit = document.elementFromPoint(innerWidth / 2, innerHeight - 8);
+        return {
+          top: getComputedStyle(video).top,
+          width: rect.width,
+          height: rect.height,
+          vw: innerWidth,
+          vh: innerHeight,
+          control: hit?.id || hit?.className || hit?.tagName,
+        };
+      });
+      assert(placed.top === "0px", `youtube-${mode}-video-not-shifted-off`, placed);
+      assert(placed.width > placed.vw * 0.9 && placed.height > placed.vh * 0.9, `youtube-${mode}-video-box`, placed);
+      assert(String(placed.control).includes("yt-controls") || String(placed.control).includes("ytp-chrome-bottom"), `youtube-${mode}-controls`, placed);
+      await shot(page, mode === "theater" ? "15-youtube-theater-mode.png" : "14-youtube-default.png");
+      const wide = await resizeTo(page, 1400, 520);
+      await page.waitForTimeout(200);
+      const wideShot = mode === "theater" ? "17-youtube-theater-wide.png" : "16-youtube-default-wide.png";
+      await shot(page, wideShot);
+      assertPixels(`youtube-${mode}-wide`, path.join(shotDir, wideShot), wide.mode);
+      const wideVideo = await page.evaluate(() => {
+        const video = document.getElementById("yt-video");
+        return { top: getComputedStyle(video).top, width: video.getBoundingClientRect().width, vw: innerWidth };
+      });
+      assert(wideVideo.top === "0px" && wideVideo.width > wideVideo.vw * 0.9, `youtube-${mode}-resize-repin`, wideVideo);
+      await resizeTo(page, 1280, 720);
+      await exitWithEsc(page);
+      await page.waitForTimeout(50);
+      const restored = await page.evaluate(() => {
+        const player = document.getElementById("movie_player");
+        const video = document.getElementById("yt-video");
+        return {
+          parent: player.parentElement.id,
+          playerStyle: player.getAttribute("style"),
+          videoStyle: video.getAttribute("style"),
+          width: Math.round(player.getBoundingClientRect().width),
+          trap: document.getElementById("player-container").getAttribute("style"),
+          on: document.documentElement.classList.contains("vw-on"),
+        };
+      });
+      assert(restored.parent === beforePlayer.parent, `youtube-${mode}-parent-restored`, restored);
+      assert(restored.playerStyle === beforePlayer.playerStyle, `youtube-${mode}-player-style-restored`, { before: beforePlayer.playerStyle, after: restored.playerStyle });
+      assert(restored.videoStyle === beforePlayer.videoStyle, `youtube-${mode}-video-style-restored`, { before: beforePlayer.videoStyle, after: restored.videoStyle });
+      assert(restored.trap === beforePlayer.trap, `youtube-${mode}-trap-restored`, restored);
+      assert(Math.abs(restored.width - beforePlayer.width) < 8, `youtube-${mode}-width-restored`, { before: beforePlayer.width, after: restored.width });
+    }
+
     report.ok = true;
     console.log("ALL CHECKS PASSED");
   } finally {

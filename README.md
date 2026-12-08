@@ -45,6 +45,8 @@ On the current tab it looks through every frame it can script, including same-or
 
 Tiny tracking pixels are ignored. The player wrapper (YouTube's movie player, a `<div data-video-player>`, a tight container around the video and its controls) is what gets maximized, so site controls stay with the picture when they live in that box. If the site has no usable controls, the video's native controls are turned on for the session and restored afterward.
 
+On YouTube the target is `#movie_player` in both the default player and theater mode. The player script rewrites the `<video>` inline size (and can park it above the box with a negative `top`, which `overflow: hidden` then clips). Video Window keeps the player and `.html5-video-container` filled and puts the video back at the top-left of that box on every resize, with `object-fit: contain`, so the picture stays visible and the YouTube control bar stays on top.
+
 The layout uses `position: fixed` pinned to the viewport and `object-fit: contain`, so resizing the window refits the picture without a reload. Ancestors that would trap `position: fixed` (a CSS `transform`, `filter`, or `contain`) are neutralized for the session and restored on exit. If that still cannot cover the viewport, the player is moved to the top of the document and put back in its original place on exit. Iframes are never moved, because moving one reloads it.
 
 ## Permissions
