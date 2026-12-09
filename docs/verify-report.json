@@ -38,7 +38,7 @@
           "shortcut": ""
         },
         {
-          "description": "Toggle Video Window for the video on this page",
+          "description": "Toggle WinMax for the video on this page",
           "name": "toggle-video-window",
           "shortcut": "Alt+Shift+V"
         }
@@ -48,7 +48,7 @@
       "name": "shortcut-registered",
       "ok": true,
       "detail": {
-        "description": "Toggle Video Window for the video on this page",
+        "description": "Toggle WinMax for the video on this page",
         "name": "toggle-video-window",
         "shortcut": "Alt+Shift+V"
       }
@@ -121,8 +121,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.1288,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 1.0843,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -142,8 +142,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.1288,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 1.0843,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -163,8 +163,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.1288,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 1.0843,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -184,8 +184,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.1288,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 1.0843,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -205,8 +205,8 @@
       "name": "keeps-playing",
       "ok": true,
       "detail": {
-        "t0": 0.3627,
-        "t1": 1.1273,
+        "t0": 0.3295,
+        "t1": 1.0824,
         "paused": false
       }
     },
@@ -214,8 +214,8 @@
       "name": "time-did-not-restart",
       "ok": true,
       "detail": {
-        "t0": 0.3627,
-        "t1": 1.1273
+        "t0": 0.3295,
+        "t1": 1.0824
       }
     },
     {
@@ -232,8 +232,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.1288,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 1.0843,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -337,8 +337,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.4144,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 1.3604,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -358,8 +358,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.4144,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 1.3604,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -379,8 +379,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.4144,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 1.3604,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -400,8 +400,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.4144,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 1.3604,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -504,8 +504,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.6748,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 1.6266,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -525,8 +525,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.6748,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 1.6266,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -546,8 +546,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.6748,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 1.6266,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -567,8 +567,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.6748,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 1.6266,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -837,7 +837,7 @@
         "vh": 701,
         "fit": "contain",
         "paused": false,
-        "time": 0.6217,
+        "time": 0.6244,
         "on": true
       }
     },
@@ -851,7 +851,7 @@
         "vh": 701,
         "fit": "contain",
         "paused": false,
-        "time": 0.6217,
+        "time": 0.6244,
         "on": true
       }
     },
@@ -859,7 +859,7 @@
       "name": "iframe-playback",
       "ok": true,
       "detail": {
-        "embedTime": 0.1285,
+        "embedTime": 0.1304,
         "inner": {
           "width": 1100,
           "height": 701,
@@ -867,7 +867,7 @@
           "vh": 701,
           "fit": "contain",
           "paused": false,
-          "time": 0.6217,
+          "time": 0.6244,
           "on": true
         }
       }
@@ -882,7 +882,7 @@
         "vh": 701,
         "fit": "contain",
         "paused": false,
-        "time": 0.6217,
+        "time": 0.6244,
         "on": true
       }
     },
@@ -1133,7 +1133,7 @@
         "vw": 1100,
         "vh": 701,
         "paused": false,
-        "time": 0.5892
+        "time": 0.5902
       }
     },
     {
@@ -1147,7 +1147,7 @@
         "vw": 1100,
         "vh": 701,
         "paused": false,
-        "time": 0.5892
+        "time": 0.5902
       }
     },
     {
@@ -1161,7 +1161,7 @@
         "vw": 1100,
         "vh": 701,
         "paused": false,
-        "time": 0.5892
+        "time": 0.5902
       }
     },
     {
@@ -1286,8 +1286,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5831,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.579,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "trap",
         "parentTag": "DIV",
         "controls": false
@@ -1307,8 +1307,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5831,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.579,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "trap",
         "parentTag": "DIV",
         "controls": false
@@ -1328,8 +1328,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5831,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.579,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "trap",
         "parentTag": "DIV",
         "controls": false
@@ -1349,8 +1349,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5831,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.579,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "trap",
         "parentTag": "DIV",
         "controls": false
@@ -1375,8 +1375,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5831,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.579,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "trap",
         "parentTag": "DIV",
         "controls": false
@@ -1537,8 +1537,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5824,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.5851,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": null,
         "parentTag": "MAIN",
         "controls": true
@@ -1558,8 +1558,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5824,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.5851,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": null,
         "parentTag": "MAIN",
         "controls": true
@@ -1579,8 +1579,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5824,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.5851,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": null,
         "parentTag": "MAIN",
         "controls": true
@@ -1600,8 +1600,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5824,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.5851,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": null,
         "parentTag": "MAIN",
         "controls": true
@@ -1626,8 +1626,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5824,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.5851,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": null,
         "parentTag": "MAIN",
         "controls": true
@@ -1677,8 +1677,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.8185,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.8306,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "container",
         "parentTag": "DIV",
         "controls": true
@@ -1698,8 +1698,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.8185,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.8306,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "container",
         "parentTag": "DIV",
         "controls": true
@@ -1719,8 +1719,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.8185,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.8306,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "container",
         "parentTag": "DIV",
         "controls": true
@@ -1740,8 +1740,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.8185,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.8306,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "container",
         "parentTag": "DIV",
         "controls": true
@@ -1766,8 +1766,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.8185,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.8306,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "container",
         "parentTag": "DIV",
         "controls": true
@@ -1944,8 +1944,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.8293,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.8359,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "container",
         "parentTag": "DIV",
         "controls": true
@@ -1965,8 +1965,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.8293,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.8359,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "container",
         "parentTag": "DIV",
         "controls": true
@@ -1986,8 +1986,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.8293,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.8359,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "container",
         "parentTag": "DIV",
         "controls": true
@@ -2007,8 +2007,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.8293,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.8359,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "container",
         "parentTag": "DIV",
         "controls": true
@@ -2033,8 +2033,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.8293,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "time": 0.8359,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "parentId": "container",
         "parentTag": "DIV",
         "controls": true
@@ -2194,7 +2194,8 @@
         "otherMax": false,
         "fit": "contain",
         "paused": false,
-        "parent": true,
+        "parentId": "tweet-playing",
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "left": 0,
         "top": 0,
         "width": 1280,
@@ -2213,7 +2214,8 @@
         "otherMax": false,
         "fit": "contain",
         "paused": false,
-        "parent": true,
+        "parentId": "tweet-playing",
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "left": 0,
         "top": 0,
         "width": 1280,
@@ -2232,7 +2234,8 @@
         "otherMax": false,
         "fit": "contain",
         "paused": false,
-        "parent": true,
+        "parentId": "tweet-playing",
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "left": 0,
         "top": 0,
         "width": 1280,
@@ -2251,7 +2254,8 @@
         "otherMax": false,
         "fit": "contain",
         "paused": false,
-        "parent": true,
+        "parentId": "tweet-playing",
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "left": 0,
         "top": 0,
         "width": 1280,
@@ -2270,7 +2274,8 @@
         "otherMax": false,
         "fit": "contain",
         "paused": false,
-        "parent": true,
+        "parentId": "tweet-playing",
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "left": 0,
         "top": 0,
         "width": 1280,
@@ -2287,14 +2292,15 @@
       "detail": "fixed"
     },
     {
-      "name": "x-timeline-contain-moved",
+      "name": "x-timeline-stays-in-tweet",
       "ok": true,
       "detail": {
         "playingMax": true,
         "otherMax": false,
         "fit": "contain",
         "paused": false,
-        "parent": true,
+        "parentId": "tweet-playing",
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "left": 0,
         "top": 0,
         "width": 1280,
@@ -2313,7 +2319,8 @@
         "otherMax": false,
         "fit": "contain",
         "paused": false,
-        "parent": true,
+        "parentId": "tweet-playing",
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "left": 0,
         "top": 0,
         "width": 1280,
@@ -2332,7 +2339,7 @@
         "h": 721,
         "vw": 1280,
         "vh": 721,
-        "time": 1.037,
+        "time": 1.0184,
         "paused": false
       }
     },
@@ -2340,26 +2347,23 @@
       "name": "x-scroll-keeps-playing",
       "ok": true,
       "detail": {
-        "timeBeforeScroll": 0.8345,
+        "timeBeforeScroll": 0.8158,
         "afterScroll": {
           "w": 1280,
           "h": 721,
           "vw": 1280,
           "vh": 721,
-          "time": 1.037,
+          "time": 1.0184,
           "paused": false
         }
       }
     },
     {
-      "name": "x-recycle-reattaches",
+      "name": "x-scroll-does-not-detach",
       "ok": true,
       "detail": {
-        "connected": true,
-        "w": 1280,
-        "h": 721,
-        "vw": 1280,
-        "vh": 721,
+        "inTweet": true,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
         "paused": false
       }
     },
@@ -2400,10 +2404,10 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.7256,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
-        "parentId": null,
-        "parentTag": "HTML",
+        "time": 0.7241,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "parentId": "tweet-playing",
+        "parentTag": "ARTICLE",
         "controls": true
       }
     },
@@ -2421,10 +2425,10 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.7256,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
-        "parentId": null,
-        "parentTag": "HTML",
+        "time": 0.7241,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "parentId": "tweet-playing",
+        "parentTag": "ARTICLE",
         "controls": true
       }
     },
@@ -2442,10 +2446,10 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.7256,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
-        "parentId": null,
-        "parentTag": "HTML",
+        "time": 0.7241,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "parentId": "tweet-playing",
+        "parentTag": "ARTICLE",
         "controls": true
       }
     },
@@ -2463,10 +2467,10 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.7256,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
-        "parentId": null,
-        "parentTag": "HTML",
+        "time": 0.7241,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "parentId": "tweet-playing",
+        "parentTag": "ARTICLE",
         "controls": true
       }
     },
@@ -2576,10 +2580,10 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5715,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
-        "parentId": null,
-        "parentTag": "HTML",
+        "time": 0.5756,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "parentId": "viewer",
+        "parentTag": "DIV",
         "controls": true
       }
     },
@@ -2597,10 +2601,10 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5715,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
-        "parentId": null,
-        "parentTag": "HTML",
+        "time": 0.5756,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "parentId": "viewer",
+        "parentTag": "DIV",
         "controls": true
       }
     },
@@ -2618,10 +2622,10 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5715,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
-        "parentId": null,
-        "parentTag": "HTML",
+        "time": 0.5756,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "parentId": "viewer",
+        "parentTag": "DIV",
         "controls": true
       }
     },
@@ -2639,10 +2643,10 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5715,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
-        "parentId": null,
-        "parentTag": "HTML",
+        "time": 0.5756,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "parentId": "viewer",
+        "parentTag": "DIV",
         "controls": true
       }
     },
@@ -2684,10 +2688,10 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5689,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
-        "parentId": null,
-        "parentTag": "HTML",
+        "time": 0.5679,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "parentId": "space",
+        "parentTag": "DIV",
         "controls": false
       }
     },
@@ -2705,10 +2709,10 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5689,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
-        "parentId": null,
-        "parentTag": "HTML",
+        "time": 0.5679,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "parentId": "space",
+        "parentTag": "DIV",
         "controls": false
       }
     },
@@ -2726,10 +2730,10 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5689,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
-        "parentId": null,
-        "parentTag": "HTML",
+        "time": 0.5679,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "parentId": "space",
+        "parentTag": "DIV",
         "controls": false
       }
     },
@@ -2747,10 +2751,10 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5689,
-        "src": "http://127.0.0.1:37353/media/wide.mp4",
-        "parentId": null,
-        "parentTag": "HTML",
+        "time": 0.5679,
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "parentId": "space",
+        "parentTag": "DIV",
         "controls": false
       }
     },
@@ -2763,6 +2767,110 @@
       "name": "x-space-controls",
       "ok": true,
       "detail": "x-space-controls"
+    },
+    {
+      "name": "exited-with-esc",
+      "ok": true
+    },
+    {
+      "name": "entered-theater",
+      "ok": true,
+      "detail": {
+        "fired": true,
+        "before": 13,
+        "runs": 14,
+        "display": ":99"
+      }
+    },
+    {
+      "name": "x-newdom-left",
+      "ok": true,
+      "detail": {
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "position": "fixed",
+        "fit": "contain",
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "inTweet": true,
+        "control": "x-new-controls"
+      }
+    },
+    {
+      "name": "x-newdom-top",
+      "ok": true,
+      "detail": {
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "position": "fixed",
+        "fit": "contain",
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "inTweet": true,
+        "control": "x-new-controls"
+      }
+    },
+    {
+      "name": "x-newdom-width",
+      "ok": true,
+      "detail": {
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "position": "fixed",
+        "fit": "contain",
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "inTweet": true,
+        "control": "x-new-controls"
+      }
+    },
+    {
+      "name": "x-newdom-height",
+      "ok": true,
+      "detail": {
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "position": "fixed",
+        "fit": "contain",
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "inTweet": true,
+        "control": "x-new-controls"
+      }
+    },
+    {
+      "name": "x-newdom-fixed",
+      "ok": true,
+      "detail": "fixed"
+    },
+    {
+      "name": "x-newdom-in-place",
+      "ok": true,
+      "detail": {
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "position": "fixed",
+        "fit": "contain",
+        "src": "http://127.0.0.1:36733/media/wide.mp4",
+        "inTweet": true,
+        "control": "x-new-controls"
+      }
     },
     {
       "name": "exited-with-esc",
@@ -2792,10 +2900,10 @@
     "20-x-modal.png",
     "21-x-space.png"
   ],
-  "startedAt": "2026-12-09T04:57:23.090Z",
+  "startedAt": "2026-12-09T18:00:34.590Z",
   "logs": [
     "page error: Failed to load resource: the server responded with a status of 404 (File not found)"
   ],
   "ok": true,
-  "finishedAt": "2026-12-09T04:57:37.805Z"
+  "finishedAt": "2026-12-09T18:00:49.098Z"
 }

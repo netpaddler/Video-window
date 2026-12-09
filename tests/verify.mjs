@@ -1,5 +1,5 @@
 /**
- * Loads the unpacked extension in system Chrome, toggles Video Window on the
+ * Loads the unpacked extension in system Chrome, toggles WinMax on the
  * local test pages, resizes the viewport, and checks geometry, aspect ratio,
  * playback, and exact restore.
  */
@@ -742,7 +742,8 @@ async function main() {
         otherMax: other.classList.contains("vw-max"),
         fit: getComputedStyle(video).objectFit,
         paused: video.paused,
-        parent: playing.parentElement === document.documentElement,
+        parentId: playing.parentElement?.id || playing.parentElement?.tagName || "",
+        src: document.getElementById("x-playing").currentSrc || "",
         left: rect.left,
         top: rect.top,
         width: rect.width,
@@ -755,7 +756,7 @@ async function main() {
     });
     assert(picked.playingMax && !picked.otherMax, "x-timeline-picks-playing", picked);
     assertFills("x-timeline", picked);
-    assert(picked.fit === "contain" && picked.paused === false && picked.parent, "x-timeline-contain-moved", picked);
+    assert(picked.fit === "contain" && picked.paused === false && picked.parentId === "tweet-playing" && picked.src.includes("wide.mp4"), "x-timeline-stays-in-tweet", picked);
     assert(picked.control === "x-controls", "x-timeline-controls", picked);
     await shot(page, "18-x-timeline.png");
     const timeBeforeScroll = await page.evaluate(() => document.getElementById("x-playing").currentTime);
@@ -771,17 +772,16 @@ async function main() {
     });
     assert(Math.abs(afterScroll.w - afterScroll.vw) < 5 && Math.abs(afterScroll.h - afterScroll.vh) < 5, "x-scroll-keeps-pin", afterScroll);
     assert(!afterScroll.paused && afterScroll.time >= timeBeforeScroll, "x-scroll-keeps-playing", { timeBeforeScroll, afterScroll });
-    await page.evaluate(() => {
-      document.getElementById("x-playing-player").remove();
-    });
-    await page.waitForTimeout(80);
-    const recycled = await page.evaluate(() => {
+    const stillHome = await page.evaluate(() => {
       const playing = document.getElementById("x-playing-player");
-      const rect = playing.getBoundingClientRect();
-      return { connected: playing.isConnected, w: rect.width, h: rect.height, vw: innerWidth, vh: innerHeight, paused: document.getElementById("x-playing").paused };
+      const video = document.getElementById("x-playing");
+      return {
+        inTweet: document.getElementById("tweet-playing").contains(playing),
+        src: video.currentSrc || "",
+        paused: video.paused,
+      };
     });
-    assert(recycled.connected && Math.abs(recycled.w - recycled.vw) < 5 && !recycled.paused, "x-recycle-reattaches", recycled);
-    await page.evaluate(() => document.getElementById("tweet-playing").remove());
+    assert(stillHome.inTweet && stillHome.src.includes("wide.mp4") && !stillHome.paused, "x-scroll-does-not-detach", stillHome);
     await exitWithEsc(page);
     const cleaned = await page.evaluate(() => ({
       on: document.documentElement.classList.contains("vw-on"),
@@ -834,6 +834,33 @@ async function main() {
     const spaceHit = await page.evaluate(() => document.elementFromPoint(innerWidth / 2, innerHeight - 8)?.id || "");
     assert(spaceHit === "x-space-controls", "x-space-controls", spaceHit);
     await shot(page, "21-x-space.png");
+    await exitWithEsc(page);
+
+    await page.goto(`http://127.0.0.1:${port}/x.html?surface=newdom`, { waitUntil: "domcontentloaded" });
+    await resizeTo(page, 1280, 720);
+    await waitPlaying(page, "#x-new");
+    await enter(page, worker);
+    await page.waitForTimeout(150);
+    const newer = await page.evaluate(() => {
+      const player = document.getElementById("x-new-player");
+      const video = document.getElementById("x-new");
+      const rect = player.getBoundingClientRect();
+      return {
+        left: rect.left,
+        top: rect.top,
+        width: rect.width,
+        height: rect.height,
+        vw: innerWidth,
+        vh: innerHeight,
+        position: getComputedStyle(player).position,
+        fit: getComputedStyle(video).objectFit,
+        src: video.currentSrc || "",
+        inTweet: document.getElementById("tweet-new").contains(player),
+        control: document.elementFromPoint(innerWidth / 2, innerHeight - 8)?.id || "",
+      };
+    });
+    assertFills("x-newdom", newer);
+    assert(newer.fit === "contain" && newer.inTweet && newer.src.includes("wide.mp4") && newer.control === "x-new-controls", "x-newdom-in-place", newer);
     await exitWithEsc(page);
 
     report.ok = true;

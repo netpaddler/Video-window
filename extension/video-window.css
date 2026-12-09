@@ -1,4 +1,4 @@
-/* Injected on demand. Inert until Video Window adds these classes.
+/* Injected on demand. Inert until WinMax adds these classes.
    Inline styles in content.js repeat the geometry so open shadow trees,
    which document CSS cannot reach, still fill the viewport. */
 

@@ -1,5 +1,5 @@
 /**
- * Video Window service worker.
+ * WinMax service worker.
  *
  * activeTab is granted when the toolbar button or the Alt+Shift+V command
  * runs, so the current tab can be scripted without host permissions.
@@ -40,7 +40,7 @@ async function toggleVideoWindow(tabId) {
   } catch (error) {
     const result = { action: "error", error: String(error) };
     globalThis.__vwLast = result;
-    console.error("Video Window toggle failed", error);
+    console.error("WinMax toggle failed", error);
     await flashBadge(tabId, "!");
     return result;
   }
@@ -98,10 +98,10 @@ async function runToggle(tabId) {
 
     const ok = activated?.result?.ok === true;
     if (ok) {
-      await setBadge(tabId, "ON", "#111111");
+      await setBadge(tabId, "MAX", "#111111");
       await chrome.action.setTitle({
         tabId,
-        title: "Exit Video Window (Esc or Alt+Shift+V)",
+        title: "Exit WinMax (Esc or Alt+Shift+V)",
       });
     } else {
       await flashBadge(tabId, "!");
@@ -112,7 +112,7 @@ async function runToggle(tabId) {
       result: activated?.result ?? null,
     };
   } catch (error) {
-    console.error("Video Window toggle failed", error);
+    console.error("WinMax toggle failed", error);
     await flashBadge(tabId, "!");
     return { action: "error", error: String(error) };
   }
@@ -129,13 +129,13 @@ async function deactivateVideoWindow(tabId) {
       }
     });
   } catch (error) {
-    console.error("Video Window exit failed", error);
+    console.error("WinMax exit failed", error);
   }
   await setBadge(tabId, "");
   try {
     await chrome.action.setTitle({
       tabId,
-      title: "Toggle Video Window (Alt+Shift+V)",
+      title: "Toggle WinMax (Alt+Shift+V)",
     });
   } catch {
     /* The tab may already be gone. */

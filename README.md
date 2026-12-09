@@ -1,16 +1,16 @@
-# Video Window
+# WinMax
 
-Theater mode for any site. Video Window makes the HTML5 video you are watching fill the **browser viewport** — the visible tab, not the operating system's fullscreen — and keeps it fitted, with the original aspect ratio, as you resize the window.
+Theater mode for any site. WinMax makes the HTML5 video you are watching fill the **browser viewport** — the visible tab, not the operating system's fullscreen — and keeps it fitted, with the original aspect ratio, as you resize the window.
 
 The picture is letterboxed or pillarboxed on black. Playback is not reloaded. Press the toolbar button again, press the shortcut, or press Esc, and the page goes back to the way it was.
 
 ## Install in Chrome, Edge, or Brave
 
-1. Download `dist-zip/video-window.zip` and unzip it, or clone this repository.
+1. Download `dist-zip/winmax.zip` and unzip it, or clone this repository.
 2. Open `chrome://extensions` (Edge: `edge://extensions`, Brave: `brave://extensions`).
 3. Turn on **Developer mode**.
-4. Click **Load unpacked** and choose the `video-window` folder (the one that contains `manifest.json`).
-   From a clone, that folder is `extension/`. From the zip, it is the unzipped `video-window/` folder.
+4. Click **Load unpacked** and choose the `winmax` folder (the one that contains `manifest.json`).
+   From a clone, that folder is `extension/`. From the zip, it is the unzipped `winmax/` folder.
 
 The toolbar icon toggles theater mode on the current tab. While it is on, the badge reads **ON**.
 
@@ -31,9 +31,9 @@ Temporary add-ons are removed when Firefox closes. The extension id is `video-wi
 | Toggle | **Alt+Shift+V** (Mac: **Option+Shift+V**) |
 | Exit | **Esc**, or toggle again |
 
-Chrome assigns the suggested shortcut on install when nothing else is using it. If the shortcut does nothing, open `chrome://extensions/shortcuts` (Firefox: `about:addons`, the extension's shortcuts) and set **Toggle Video Window** yourself.
+Chrome assigns the suggested shortcut on install when nothing else is using it. If the shortcut does nothing, open `chrome://extensions/shortcuts` (Firefox: `about:addons`, the extension's shortcuts) and set **Toggle WinMax** yourself.
 
-Esc leaves the browser's own fullscreen first. A second Esc leaves Video Window. If focus is inside a cross-origin embed, Esc stays with that embed; the shortcut or the toolbar button still exits.
+Esc leaves the browser's own fullscreen first. A second Esc leaves WinMax. If focus is inside a cross-origin embed, Esc stays with that embed; the shortcut or the toolbar button still exits.
 
 ## What it picks
 
@@ -45,9 +45,9 @@ On the current tab it looks through every frame it can script, including same-or
 
 Tiny tracking pixels are ignored. The player wrapper (YouTube's movie player, a `<div data-video-player>`, a tight container around the video and its controls) is what gets maximized, so site controls stay with the picture when they live in that box. If the site has no usable controls, the video's native controls are turned on for the session and restored afterward.
 
-On X the target is `data-testid="videoComponent"` when that wrapper is present (so the control bar comes with the picture), otherwise `videoPlayer` or `broadcastPlayer`. The player is lifted out of the tweet cell so a virtualized timeline can recycle the post without removing the pinned video. If that cell is gone on exit, the held node is dropped instead of being left over the page. While it is pinned, a pause or `src` clear that comes from that unmount is ignored; a click on X's own controls still pauses. Aspect ratio is forced to `contain` even when the timeline crop uses `cover`.
+On X the target is `data-testid="videoComponent"` when that wrapper is present (so the control bar comes with the picture), otherwise `videoPlayer`, `broadcastPlayer`, or the newer `aspect-video overflow-hidden` shell. The player stays in the React tree. Moving it out revokes X's blob media source and the element goes black. Ancestors that clip or trap `position: fixed` are cleared for the session, and the timeline scroller is locked so a virtualized post is not recycled out from under the picture. Aspect ratio is forced to `contain` even when the timeline crop uses `cover`.
 
-On YouTube the target is `#movie_player` in both the default player and theater mode. The player script rewrites the `<video>` inline size (and can park it above the box with a negative `top`, which `overflow: hidden` then clips). Video Window keeps the player and `.html5-video-container` filled and puts the video back at the top-left of that box on every resize, with `object-fit: contain`, so the picture stays visible and the YouTube control bar stays on top.
+On YouTube the target is `#movie_player` in both the default player and theater mode. The player script rewrites the `<video>` inline size (and can park it above the box with a negative `top`, which `overflow: hidden` then clips). WinMax keeps the player and `.html5-video-container` filled and puts the video back at the top-left of that box on every resize, with `object-fit: contain`, so the picture stays visible and the YouTube control bar stays on top.
 
 The layout uses `position: fixed` pinned to the viewport and `object-fit: contain`, so resizing the window refits the picture without a reload. Ancestors that would trap `position: fixed` (a CSS `transform`, `filter`, or `contain`) are neutralized for the session and restored on exit. If that still cannot cover the viewport, the player is moved to the top of the document and put back in its original place on exit. Iframes are never moved, because moving one reloads it.
 
@@ -66,7 +66,7 @@ There are no host permissions and no remotely hosted code. The extension does no
 bash scripts/package.sh
 ```
 
-That writes `dist-zip/video-window.zip`. Unzip it and load the `video-window` folder as an unpacked extension.
+That writes `dist-zip/winmax.zip`. Unzip it and load the `winmax` folder as an unpacked extension.
 
 Regenerate the icons and the sample clips with:
 
@@ -106,7 +106,7 @@ npm run verify
 
 Taken by `npm run verify` in headless Chrome. The clip is 16:9 blue with a yellow top edge and a green left edge, so bars are easy to see.
 
-![Page before Video Window, 1280×720](docs/screenshots/01-before-1280x720.png)
+![Page before WinMax, 1280×720](docs/screenshots/01-before-1280x720.png)
 
 ![Theater mode at 1280×720, picture fills the viewport](docs/screenshots/02-theater-1280x720.png)
 
@@ -128,10 +128,10 @@ An iframe player is expanded to the same viewport, including across origins:
 
 ## Known limitations
 
-- **Cross-origin embeds** (a YouTube or Vimeo iframe on someone else's page) cannot be scripted with `activeTab`. Video Window stretches that iframe to the viewport instead, and the embed's own player fills it. Aspect ratio inside the embed is up to that player. Esc does not leave theater mode while keyboard focus is inside the embed; use the shortcut or the toolbar button. Same-origin iframes are scripted directly, including `object-fit: contain`.
+- **Cross-origin embeds** (a YouTube or Vimeo iframe on someone else's page) cannot be scripted with `activeTab`. WinMax stretches that iframe to the viewport instead, and the embed's own player fills it. Aspect ratio inside the embed is up to that player. Esc does not leave theater mode while keyboard focus is inside the embed; use the shortcut or the toolbar button. Same-origin iframes are scripted directly, including `object-fit: contain`.
 - **Closed shadow DOM** and some DRM players (apps that hide the `<video>` or rebuild it when layout changes) cannot be maximized. A normal `<video>`, including one in an open shadow root, works. Netflix-style players are not guaranteed.
 - **Sandboxed iframes** that block extension scripts, and pages Chrome will not script (`chrome://`, the Chrome Web Store, the built-in PDF viewer), do nothing. The badge flashes **NO** when nothing playable is found and **!** when the page cannot be scripted.
 - This is **not OS fullscreen**. It covers the tab's viewport only. Esc leaves the browser's own fullscreen first.
-- A site that recreates its player when styles change can restart that UI. Video Window restyles in place and only reparents a non-iframe element if an ancestor still traps it.
+- A site that recreates its player when styles change can restart that UI. WinMax restyles in place and only reparents a non-iframe element if an ancestor still traps it.
 - The default shortcut can be taken by another extension. Rebind it on the shortcuts page.
 - The fit uses the fixed viewport edges, so classic scrollbars (Linux) and overlay scrollbars (macOS) both track the window.

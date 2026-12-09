@@ -197,7 +197,7 @@
     setImportant(document.documentElement, "overflow", "hidden");
     setImportant(document.documentElement, "scrollbar-width", "none");
 
-    const lifts = liftAncestors(target);
+    const lifts = liftAncestors(target, { lockScroll: x });
     const style = target.getAttribute("style");
     const fills = kind === "video" && target !== video ? markFillers(target, video, flow) : [];
     const inner = kind === "video" && video && video !== target ? rememberInner(video) : null;
@@ -245,7 +245,6 @@
     // inline top/width. Re-pin after that write.
     window.dispatchEvent(new Event("resize"));
     requestAnimationFrame(() => reveal(target));
-    if (x && video) armXGuards(video, target);
     if (wasPlaying && video.paused) video.play().catch(() => {});
   }
 
@@ -253,75 +252,33 @@
     return target instanceof Element && Boolean(target.matches?.("#movie_player, .html5-video-player"));
   }
 
-  function isXPlayer(target) {
-    return (
-      target instanceof Element &&
-      Boolean(
-        target.matches?.(
-          "[data-testid='videoComponent'], [data-testid='videoPlayer'], [data-testid='broadcastPlayer']"
-        )
-      )
-    );
+  function isXHost() {
+    return /(^|\.)x\.com$|(^|\.)twitter\.com$/i.test(location.hostname);
   }
 
-  function armXGuards(video, target) {
-    const originalPause = video.pause.bind(video);
-    let userGesture = false;
-    const onPointer = () => {
-      userGesture = true;
-      setTimeout(() => {
-        userGesture = false;
-      }, 600);
-    };
-    target.addEventListener("pointerdown", onPointer, true);
-    const onPause = () => {
-      if (!state.active || state.closing || state.video !== video || userGesture) return;
-      // Virtualized tweets unmount as you scroll and their cleanup pauses the
-      // element. Resume only for that case so the on-screen pause control still works.
-      const home = state.placeholder?.parentNode;
-      if (state.moved && home && !home.isConnected) video.play().catch(() => {});
-    };
-    video.addEventListener("pause", onPause, true);
-    video.pause = function guardedPause() {
-      if (state.active && !state.closing && state.video === video && !userGesture) {
-        const home = state.placeholder?.parentNode;
-        if (state.moved && home && !home.isConnected) return;
-      }
-      return originalPause();
-    };
-    const savedSrc = video.currentSrc || video.getAttribute("src") || video.src;
-    state.srcObserver = new MutationObserver(() => {
-      if (!state.active || state.closing || !savedSrc) return;
-      if (!video.getAttribute("src") && !video.currentSrc) {
-        video.setAttribute("src", savedSrc);
-        video.play().catch(() => {});
-      }
-    });
-    state.srcObserver.observe(video, { attributes: true, attributeFilter: ["src"] });
-    const detachObserver = new MutationObserver(() => {
-      if (!state.active || state.closing || state.target !== target) return;
-      if (!target.isConnected) {
-        document.documentElement.appendChild(target);
-        reveal(target);
-      }
-    });
-    detachObserver.observe(document.documentElement, { childList: true, subtree: true });
-    state.detachObserver = detachObserver;
-    state.releaseGuards = () => {
-      video.pause = originalPause;
-      video.removeEventListener("pause", onPause, true);
-      target.removeEventListener("pointerdown", onPointer, true);
-    };
+  function isXPlayer(target) {
+    if (!(target instanceof Element)) return false;
+    if (
+      target.matches(
+        "[data-testid='videoComponent'], [data-testid='videoPlayer'], [data-testid='broadcastPlayer'], [data-testid='previewInterstitial']"
+      )
+    ) {
+      return true;
+    }
+    const cls = typeof target.className === "string" ? target.className : "";
+    if (/\baspect-video\b/.test(cls) && /overflow-hidden/.test(cls) && target.querySelector("video")) return true;
+    return isXHost() && Boolean(target.querySelector("video"));
   }
 
   function reveal(target) {
     if (!state.active || state.target !== target) return;
-    // Pull X's player out of the virtualized tweet before a scroll recycles it.
-    if (state.x && !state.moved) moveToRoot(target);
     enforceTarget(target, state.flow);
     for (const fill of state.fills) applyFill(fill.el, state.flow);
     if ((state.youtube || state.x) && state.video) pinYouTubeVideo(state.video, target);
     else if (state.inner) styleInnerVideo(state.inner.el, state.flow);
+    // Moving an X player out of React revokes its blob MediaSource and the
+    // element stays black. Restyle it in place.
+    if (state.x) return;
     if (!coversViewport(target)) moveToRoot(target);
     // A fixed player can still paint under the backdrop when an ancestor
     // (ytd-app, a transformed player box) is a lower stacking context.
@@ -456,6 +413,8 @@
     setImportant(el, "padding-bottom", "0px");
     setImportant(el, "padding-left", "0px");
     setImportant(el, "transform", "none");
+    setImportant(el, "aspect-ratio", "auto");
+    setImportant(el, "isolation", "auto");
     // YouTube's container is overflow:hidden and often height:0 until the
     // player script runs. A hidden overflow plus a collapsed box clips the
     // video completely, which is the black watch page.
@@ -527,10 +486,11 @@
     setImportant(el, "margin-left", "0px");
   }
 
-  function liftAncestors(target) {
+  function liftAncestors(target, { lockScroll = false } = {}) {
     const lifted = [];
     let node = parentElement(target);
     while (node && node !== document.documentElement) {
+      const scrollable = lockScroll && /(auto|scroll)/.test(`${getComputedStyle(node).overflowX} ${getComputedStyle(node).overflowY}`);
       const saved = node.getAttribute("style");
       node.classList.add("vw-lift");
       for (const [prop, value] of [
@@ -553,6 +513,9 @@
       ]) {
         setImportant(node, prop, value);
       }
+      // Freeze X's virtualized scroller so the mounted tweet is not recycled.
+      // overflow does not clip position:fixed once transform/contain are cleared.
+      if (scrollable) setImportant(node, "overflow", "hidden");
       lifted.push({ el: node, style: saved });
       node = parentElement(node);
     }
@@ -620,8 +583,17 @@
   function restoreStyle(el, style) {
     if (!el) return;
     inlineMemory.delete(el);
-    if (style == null) el.removeAttribute("style");
-    else el.setAttribute("style", style);
+    if (style == null || style === "") {
+      const props = [];
+      for (let i = 0; i < el.style.length; i += 1) props.push(el.style.item(i));
+      for (const prop of props) el.style.removeProperty(prop);
+      // removeProperty leaves style="". Replacing that declaration and then
+      // removing it clears !important values that removeAttribute alone keeps.
+      el.setAttribute("style", "");
+      el.removeAttribute("style");
+      return;
+    }
+    el.setAttribute("style", style);
   }
 
   function dropEmptyClass(el) {
@@ -764,7 +736,19 @@
     if (broadcast) return broadcast;
     const component = closestMatching(video, ["[data-testid='videoComponent']"]);
     if (component) return component;
-    return closestMatching(video, ["[data-testid='videoPlayer']"]);
+    const player = closestMatching(video, ["[data-testid='videoPlayer']", "[data-testid='previewInterstitial']"]);
+    if (player) return player;
+    let node = video.parentElement;
+    let shell = null;
+    while (node && node !== document.body && node !== document.documentElement) {
+      const cls = typeof node.className === "string" ? node.className : "";
+      if (/\baspect-video\b/.test(cls) && /overflow-hidden/.test(cls)) shell = node;
+      const box = node.getBoundingClientRect();
+      const media = video.getBoundingClientRect();
+      if (box.width > media.width + 80) break;
+      node = node.parentElement;
+    }
+    return shell;
   }
 
   function closestMatching(node, selectors) {

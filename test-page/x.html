@@ -94,6 +94,22 @@
       <div data-testid="videoControls" id="x-modal-controls">MODAL CONTROLS</div>
     </div>
   </div>
+  <article data-testid="tweet" id="tweet-new" hidden>
+    <div class="relative" style="width: 520px;">
+      <div class="relative h-0" style="padding-bottom: 68%;">
+        <div class="absolute inset-x-0">
+          <div class="relative overflow-hidden" style="aspect-ratio: 1.176 / 1;">
+            <div class="h-full w-full" style="aspect-ratio: 1.77778 / 1;">
+              <div id="x-new-player" class="relative isolate z-0 flex aspect-video h-full w-full overflow-hidden">
+                <video id="x-new" class="h-full w-full object-cover" src="media/wide.mp4" autoplay muted loop playsinline style="object-fit: cover;"></video>
+                <div id="x-new-controls" style="position:absolute;left:0;right:0;bottom:0;z-index:3;background:#1d9bf0;color:#fff;font:700 14px system-ui;padding:10px 12px;">NEW CONTROLS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
   <div id="space">
     <div data-testid="broadcastPlayer" id="x-space-player">
       <div class="x-ratio"></div>
@@ -110,9 +126,23 @@
     const playing = document.getElementById("x-playing");
     const modal = document.getElementById("x-modal");
     const space = document.getElementById("x-space");
+    // Real X revokes the blob MediaSource if the player node leaves the tweet.
+    const home = document.getElementById("tweet-playing");
+    const player = document.getElementById("x-playing-player");
+    new MutationObserver(() => {
+      if (player && home && !home.contains(player)) {
+        playing.removeAttribute("src");
+        try { playing.load(); } catch { /* detached */ }
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true });
     playing.play().catch(() => {});
     if (surface === "modal") modal.play().catch(() => {});
     if (surface === "space") space.play().catch(() => {});
+    if (surface === "newdom") {
+      document.getElementById("timeline").hidden = true;
+      document.getElementById("tweet-new").hidden = false;
+      document.getElementById("x-new").play().catch(() => {});
+    }
     if (surface === "status") {
       document.getElementById("tweet-paused").remove();
       document.getElementById("tweet-small").remove();
