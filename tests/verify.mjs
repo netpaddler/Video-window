@@ -655,6 +655,187 @@ async function main() {
     const bareControlsAfter = await page.evaluate(() => document.getElementById("bare").controls);
     assert(bareControlsAfter === false, "bare-controls-restored", bareControlsAfter);
 
+    for (const mode of ["default", "theater"]) {
+      const query = mode === "theater" ? "?mode=theater" : "";
+      await page.goto(`http://127.0.0.1:${port}/youtube.html${query}`, { waitUntil: "domcontentloaded" });
+      await resizeTo(page, 1280, 720);
+      await waitPlaying(page, "#yt-video");
+      const beforePlayer = await page.evaluate(() => {
+        const player = document.getElementById("movie_player");
+        const video = document.getElementById("yt-video");
+        return {
+          parent: player.parentElement.id,
+          playerStyle: player.getAttribute("style"),
+          videoStyle: video.getAttribute("style"),
+          width: Math.round(player.getBoundingClientRect().width),
+          trap: document.getElementById("player-container").getAttribute("style"),
+        };
+      });
+      assert(mode === "theater" ? beforePlayer.width > 1000 : beforePlayer.width < 800, `youtube-${mode}-starting-width`, beforePlayer);
+      await enter(page, worker);
+      await page.waitForTimeout(250);
+      const live = await measure(page, "#movie_player");
+      assertFills(`youtube-${mode}`, live);
+      assert(live.fit === "contain" && live.paused === false, `youtube-${mode}-playing`, live);
+      const placed = await page.evaluate(() => {
+        const video = document.getElementById("yt-video");
+        const rect = video.getBoundingClientRect();
+        const hit = document.elementFromPoint(innerWidth / 2, innerHeight - 8);
+        return {
+          top: getComputedStyle(video).top,
+          width: rect.width,
+          height: rect.height,
+          vw: innerWidth,
+          vh: innerHeight,
+          control: hit?.id || hit?.className || hit?.tagName,
+        };
+      });
+      assert(placed.top === "0px", `youtube-${mode}-video-not-shifted-off`, placed);
+      assert(placed.width > placed.vw * 0.9 && placed.height > placed.vh * 0.9, `youtube-${mode}-video-box`, placed);
+      assert(String(placed.control).includes("yt-controls") || String(placed.control).includes("ytp-chrome-bottom"), `youtube-${mode}-controls`, placed);
+      await shot(page, mode === "theater" ? "15-youtube-theater-mode.png" : "14-youtube-default.png");
+      const wide = await resizeTo(page, 1400, 520);
+      await page.waitForTimeout(200);
+      const wideShot = mode === "theater" ? "17-youtube-theater-wide.png" : "16-youtube-default-wide.png";
+      await shot(page, wideShot);
+      assertPixels(`youtube-${mode}-wide`, path.join(shotDir, wideShot), wide.mode);
+      const wideVideo = await page.evaluate(() => {
+        const video = document.getElementById("yt-video");
+        return { top: getComputedStyle(video).top, width: video.getBoundingClientRect().width, vw: innerWidth };
+      });
+      assert(wideVideo.top === "0px" && wideVideo.width > wideVideo.vw * 0.9, `youtube-${mode}-resize-repin`, wideVideo);
+      await resizeTo(page, 1280, 720);
+      await exitWithEsc(page);
+      await page.waitForTimeout(50);
+      const restored = await page.evaluate(() => {
+        const player = document.getElementById("movie_player");
+        const video = document.getElementById("yt-video");
+        return {
+          parent: player.parentElement.id,
+          playerStyle: player.getAttribute("style"),
+          videoStyle: video.getAttribute("style"),
+          width: Math.round(player.getBoundingClientRect().width),
+          trap: document.getElementById("player-container").getAttribute("style"),
+          on: document.documentElement.classList.contains("vw-on"),
+        };
+      });
+      assert(restored.parent === beforePlayer.parent, `youtube-${mode}-parent-restored`, restored);
+      assert(restored.playerStyle === beforePlayer.playerStyle, `youtube-${mode}-player-style-restored`, { before: beforePlayer.playerStyle, after: restored.playerStyle });
+      assert(restored.videoStyle === beforePlayer.videoStyle, `youtube-${mode}-video-style-restored`, { before: beforePlayer.videoStyle, after: restored.videoStyle });
+      assert(restored.trap === beforePlayer.trap, `youtube-${mode}-trap-restored`, restored);
+      assert(Math.abs(restored.width - beforePlayer.width) < 8, `youtube-${mode}-width-restored`, { before: beforePlayer.width, after: restored.width });
+    }
+
+    await page.goto(`http://127.0.0.1:${port}/x.html`, { waitUntil: "domcontentloaded" });
+    await resizeTo(page, 1280, 720);
+    await waitPlaying(page, "#x-playing");
+    await enter(page, worker);
+    await page.waitForTimeout(200);
+    const picked = await page.evaluate(() => {
+      const playing = document.getElementById("x-playing-player");
+      const other = document.querySelector("#tweet-paused [data-testid='videoComponent']");
+      const video = document.getElementById("x-playing");
+      const rect = playing.getBoundingClientRect();
+      const hit = document.elementFromPoint(innerWidth / 2, innerHeight - 8);
+      return {
+        playingMax: playing.classList.contains("vw-max"),
+        otherMax: other.classList.contains("vw-max"),
+        fit: getComputedStyle(video).objectFit,
+        paused: video.paused,
+        parent: playing.parentElement === document.documentElement,
+        left: rect.left,
+        top: rect.top,
+        width: rect.width,
+        height: rect.height,
+        vw: innerWidth,
+        vh: innerHeight,
+        position: getComputedStyle(playing).position,
+        control: hit?.id || "",
+      };
+    });
+    assert(picked.playingMax && !picked.otherMax, "x-timeline-picks-playing", picked);
+    assertFills("x-timeline", picked);
+    assert(picked.fit === "contain" && picked.paused === false && picked.parent, "x-timeline-contain-moved", picked);
+    assert(picked.control === "x-controls", "x-timeline-controls", picked);
+    await shot(page, "18-x-timeline.png");
+    const timeBeforeScroll = await page.evaluate(() => document.getElementById("x-playing").currentTime);
+    await page.evaluate(() => {
+      document.getElementById("timeline").scrollTop = document.getElementById("timeline").scrollHeight;
+    });
+    await page.waitForTimeout(200);
+    const afterScroll = await page.evaluate(() => {
+      const playing = document.getElementById("x-playing-player");
+      const rect = playing.getBoundingClientRect();
+      const video = document.getElementById("x-playing");
+      return { w: rect.width, h: rect.height, vw: innerWidth, vh: innerHeight, time: video.currentTime, paused: video.paused };
+    });
+    assert(Math.abs(afterScroll.w - afterScroll.vw) < 5 && Math.abs(afterScroll.h - afterScroll.vh) < 5, "x-scroll-keeps-pin", afterScroll);
+    assert(!afterScroll.paused && afterScroll.time >= timeBeforeScroll, "x-scroll-keeps-playing", { timeBeforeScroll, afterScroll });
+    await page.evaluate(() => {
+      document.getElementById("x-playing-player").remove();
+    });
+    await page.waitForTimeout(80);
+    const recycled = await page.evaluate(() => {
+      const playing = document.getElementById("x-playing-player");
+      const rect = playing.getBoundingClientRect();
+      return { connected: playing.isConnected, w: rect.width, h: rect.height, vw: innerWidth, vh: innerHeight, paused: document.getElementById("x-playing").paused };
+    });
+    assert(recycled.connected && Math.abs(recycled.w - recycled.vw) < 5 && !recycled.paused, "x-recycle-reattaches", recycled);
+    await page.evaluate(() => document.getElementById("tweet-playing").remove());
+    await exitWithEsc(page);
+    const cleaned = await page.evaluate(() => ({
+      on: document.documentElement.classList.contains("vw-on"),
+      max: document.querySelector(".vw-max") != null,
+      backdrop: document.querySelector("[data-video-window='backdrop']") != null,
+    }));
+    assert(!cleaned.on && !cleaned.max && !cleaned.backdrop, "x-recycle-exit-clears", cleaned);
+
+    await page.goto(`http://127.0.0.1:${port}/x.html?surface=status`, { waitUntil: "domcontentloaded" });
+    await resizeTo(page, 1100, 700);
+    await waitPlaying(page, "#x-playing");
+    const statusBefore = await page.evaluate(() => {
+      const player = document.getElementById("x-playing-player");
+      return { parentId: player.parentElement.id, style: player.getAttribute("style"), videoStyle: document.getElementById("x-playing").getAttribute("style") };
+    });
+    await enter(page, worker);
+    await page.waitForTimeout(150);
+    const statusLive = await measure(page, "#x-playing-player");
+    assertFills("x-status", statusLive);
+    const statusWide = await resizeTo(page, 1400, 520);
+    await page.waitForTimeout(200);
+    await shot(page, "19-x-status-wide.png");
+    assertPixels("x-status-wide", path.join(shotDir, "19-x-status-wide.png"), statusWide.mode);
+    await resizeTo(page, 1100, 700);
+    await exitWithEsc(page);
+    const statusAfter = await page.evaluate(() => {
+      const player = document.getElementById("x-playing-player");
+      return { parentId: player.parentElement.id, style: player.getAttribute("style"), videoStyle: document.getElementById("x-playing").getAttribute("style"), max: player.classList.contains("vw-max") };
+    });
+    assert(statusAfter.parentId === statusBefore.parentId && statusAfter.style === statusBefore.style, "x-status-player-restored", { statusBefore, statusAfter });
+    assert(statusAfter.videoStyle === statusBefore.videoStyle && !statusAfter.max, "x-status-video-restored", { statusBefore, statusAfter });
+
+    await page.goto(`http://127.0.0.1:${port}/x.html?surface=modal`, { waitUntil: "domcontentloaded" });
+    await resizeTo(page, 1280, 720);
+    await waitPlaying(page, "#x-modal");
+    await enter(page, worker);
+    const modalLive = await measure(page, "#x-modal-player");
+    assertFills("x-modal", modalLive);
+    const modalHit = await page.evaluate(() => document.elementFromPoint(innerWidth / 2, innerHeight - 8)?.id || "");
+    assert(modalHit === "x-modal-controls", "x-modal-controls", modalHit);
+    await shot(page, "20-x-modal.png");
+    await exitWithEsc(page);
+
+    await page.goto(`http://127.0.0.1:${port}/x.html?surface=space`, { waitUntil: "domcontentloaded" });
+    await resizeTo(page, 1280, 720);
+    await waitPlaying(page, "#x-space");
+    await enter(page, worker);
+    const spaceLive = await measure(page, "#x-space-player");
+    assertFills("x-space", spaceLive);
+    const spaceHit = await page.evaluate(() => document.elementFromPoint(innerWidth / 2, innerHeight - 8)?.id || "");
+    assert(spaceHit === "x-space-controls", "x-space-controls", spaceHit);
+    await shot(page, "21-x-space.png");
+    await exitWithEsc(page);
+
     report.ok = true;
     console.log("ALL CHECKS PASSED");
   } finally {

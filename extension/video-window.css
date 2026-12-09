@@ -34,7 +34,7 @@ html.vw-on body::-webkit-scrollbar {
 .vw-backdrop {
   position: fixed !important;
   inset: 0 !important;
-  z-index: 2147483646 !important;
+  z-index: 2147483000 !important;
   background: #000 !important;
   pointer-events: none !important;
   margin: 0 !important;

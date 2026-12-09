@@ -121,8 +121,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.0843,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 1.1288,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -142,8 +142,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.0843,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 1.1288,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -163,8 +163,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.0843,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 1.1288,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -184,8 +184,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.0843,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 1.1288,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -205,8 +205,8 @@
       "name": "keeps-playing",
       "ok": true,
       "detail": {
-        "t0": 0.3178,
-        "t1": 1.0819,
+        "t0": 0.3627,
+        "t1": 1.1273,
         "paused": false
       }
     },
@@ -214,8 +214,8 @@
       "name": "time-did-not-restart",
       "ok": true,
       "detail": {
-        "t0": 0.3178,
-        "t1": 1.0819
+        "t0": 0.3627,
+        "t1": 1.1273
       }
     },
     {
@@ -232,8 +232,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.0843,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 1.1288,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -337,8 +337,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.3661,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 1.4144,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -358,8 +358,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.3661,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 1.4144,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -379,8 +379,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.3661,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 1.4144,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -400,8 +400,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.3661,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 1.4144,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -504,8 +504,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.6337,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 1.6748,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -525,8 +525,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.6337,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 1.6748,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -546,8 +546,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.6337,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 1.6748,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -567,8 +567,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 1.6337,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 1.6748,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "main",
         "parentTag": "MAIN",
         "controls": false
@@ -837,7 +837,7 @@
         "vh": 701,
         "fit": "contain",
         "paused": false,
-        "time": 0.6249,
+        "time": 0.6217,
         "on": true
       }
     },
@@ -851,7 +851,7 @@
         "vh": 701,
         "fit": "contain",
         "paused": false,
-        "time": 0.6249,
+        "time": 0.6217,
         "on": true
       }
     },
@@ -859,7 +859,7 @@
       "name": "iframe-playback",
       "ok": true,
       "detail": {
-        "embedTime": 0.1346,
+        "embedTime": 0.1285,
         "inner": {
           "width": 1100,
           "height": 701,
@@ -867,7 +867,7 @@
           "vh": 701,
           "fit": "contain",
           "paused": false,
-          "time": 0.6249,
+          "time": 0.6217,
           "on": true
         }
       }
@@ -882,7 +882,7 @@
         "vh": 701,
         "fit": "contain",
         "paused": false,
-        "time": 0.6249,
+        "time": 0.6217,
         "on": true
       }
     },
@@ -1133,7 +1133,7 @@
         "vw": 1100,
         "vh": 701,
         "paused": false,
-        "time": 0.5975
+        "time": 0.5892
       }
     },
     {
@@ -1147,7 +1147,7 @@
         "vw": 1100,
         "vh": 701,
         "paused": false,
-        "time": 0.5975
+        "time": 0.5892
       }
     },
     {
@@ -1161,7 +1161,7 @@
         "vw": 1100,
         "vh": 701,
         "paused": false,
-        "time": 0.5975
+        "time": 0.5892
       }
     },
     {
@@ -1286,8 +1286,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5838,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 0.5831,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "trap",
         "parentTag": "DIV",
         "controls": false
@@ -1307,8 +1307,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5838,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 0.5831,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "trap",
         "parentTag": "DIV",
         "controls": false
@@ -1328,8 +1328,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5838,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 0.5831,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "trap",
         "parentTag": "DIV",
         "controls": false
@@ -1349,8 +1349,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5838,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 0.5831,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "trap",
         "parentTag": "DIV",
         "controls": false
@@ -1375,8 +1375,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5838,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 0.5831,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": "trap",
         "parentTag": "DIV",
         "controls": false
@@ -1537,8 +1537,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5848,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 0.5824,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": null,
         "parentTag": "MAIN",
         "controls": true
@@ -1558,8 +1558,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5848,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 0.5824,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": null,
         "parentTag": "MAIN",
         "controls": true
@@ -1579,8 +1579,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5848,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 0.5824,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": null,
         "parentTag": "MAIN",
         "controls": true
@@ -1600,8 +1600,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5848,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 0.5824,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": null,
         "parentTag": "MAIN",
         "controls": true
@@ -1626,8 +1626,8 @@
         "fit": "contain",
         "position": "fixed",
         "paused": false,
-        "time": 0.5848,
-        "src": "http://127.0.0.1:36453/media/wide.mp4",
+        "time": 0.5824,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
         "parentId": null,
         "parentTag": "MAIN",
         "controls": true
@@ -1641,6 +1641,1132 @@
       "name": "bare-controls-restored",
       "ok": true,
       "detail": false
+    },
+    {
+      "name": "youtube-default-starting-width",
+      "ok": true,
+      "detail": {
+        "parent": "container",
+        "playerStyle": null,
+        "videoStyle": "width: 640px; height: 360px; left: 0px; top: 0px;",
+        "width": 640,
+        "trap": null
+      }
+    },
+    {
+      "name": "entered-theater",
+      "ok": true,
+      "detail": {
+        "fired": true,
+        "before": 7,
+        "runs": 8,
+        "display": ":99"
+      }
+    },
+    {
+      "name": "youtube-default-left",
+      "ok": true,
+      "detail": {
+        "id": "movie_player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.8185,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": "container",
+        "parentTag": "DIV",
+        "controls": true
+      }
+    },
+    {
+      "name": "youtube-default-top",
+      "ok": true,
+      "detail": {
+        "id": "movie_player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.8185,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": "container",
+        "parentTag": "DIV",
+        "controls": true
+      }
+    },
+    {
+      "name": "youtube-default-width",
+      "ok": true,
+      "detail": {
+        "id": "movie_player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.8185,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": "container",
+        "parentTag": "DIV",
+        "controls": true
+      }
+    },
+    {
+      "name": "youtube-default-height",
+      "ok": true,
+      "detail": {
+        "id": "movie_player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.8185,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": "container",
+        "parentTag": "DIV",
+        "controls": true
+      }
+    },
+    {
+      "name": "youtube-default-fixed",
+      "ok": true,
+      "detail": "fixed"
+    },
+    {
+      "name": "youtube-default-playing",
+      "ok": true,
+      "detail": {
+        "id": "movie_player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.8185,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": "container",
+        "parentTag": "DIV",
+        "controls": true
+      }
+    },
+    {
+      "name": "youtube-default-video-not-shifted-off",
+      "ok": true,
+      "detail": {
+        "top": "0px",
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "control": "yt-controls"
+      }
+    },
+    {
+      "name": "youtube-default-video-box",
+      "ok": true,
+      "detail": {
+        "top": "0px",
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "control": "yt-controls"
+      }
+    },
+    {
+      "name": "youtube-default-controls",
+      "ok": true,
+      "detail": {
+        "top": "0px",
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "control": "yt-controls"
+      }
+    },
+    {
+      "name": "youtube-default-wide-center-blue",
+      "ok": true,
+      "detail": {
+        "w": 1400,
+        "h": 521,
+        "x": 700,
+        "y": 234,
+        "r": 25,
+        "g": 104,
+        "b": 253
+      }
+    },
+    {
+      "name": "youtube-default-wide-left-black",
+      "ok": true,
+      "detail": {
+        "w": 1400,
+        "h": 521,
+        "x": 17,
+        "y": 260,
+        "r": 0,
+        "g": 0,
+        "b": 0
+      }
+    },
+    {
+      "name": "youtube-default-wide-top-yellow",
+      "ok": true,
+      "detail": {
+        "w": 1400,
+        "h": 521,
+        "x": 700,
+        "y": 10,
+        "r": 255,
+        "g": 241,
+        "b": 2
+      }
+    },
+    {
+      "name": "youtube-default-resize-repin",
+      "ok": true,
+      "detail": {
+        "top": "0px",
+        "width": 1400,
+        "vw": 1400
+      }
+    },
+    {
+      "name": "exited-with-esc",
+      "ok": true
+    },
+    {
+      "name": "youtube-default-parent-restored",
+      "ok": true,
+      "detail": {
+        "parent": "container",
+        "playerStyle": null,
+        "videoStyle": "width: 640px; height: 360px; left: 0px; top: 0px;",
+        "width": 640,
+        "trap": null,
+        "on": false
+      }
+    },
+    {
+      "name": "youtube-default-player-style-restored",
+      "ok": true,
+      "detail": {
+        "before": null,
+        "after": null
+      }
+    },
+    {
+      "name": "youtube-default-video-style-restored",
+      "ok": true,
+      "detail": {
+        "before": "width: 640px; height: 360px; left: 0px; top: 0px;",
+        "after": "width: 640px; height: 360px; left: 0px; top: 0px;"
+      }
+    },
+    {
+      "name": "youtube-default-trap-restored",
+      "ok": true,
+      "detail": {
+        "parent": "container",
+        "playerStyle": null,
+        "videoStyle": "width: 640px; height: 360px; left: 0px; top: 0px;",
+        "width": 640,
+        "trap": null,
+        "on": false
+      }
+    },
+    {
+      "name": "youtube-default-width-restored",
+      "ok": true,
+      "detail": {
+        "before": 640,
+        "after": 640
+      }
+    },
+    {
+      "name": "youtube-theater-starting-width",
+      "ok": true,
+      "detail": {
+        "parent": "container",
+        "playerStyle": null,
+        "videoStyle": "width: 640px; height: 360px; left: 0px; top: 0px;",
+        "width": 1280,
+        "trap": null
+      }
+    },
+    {
+      "name": "entered-theater",
+      "ok": true,
+      "detail": {
+        "fired": true,
+        "before": 8,
+        "runs": 9,
+        "display": ":99"
+      }
+    },
+    {
+      "name": "youtube-theater-left",
+      "ok": true,
+      "detail": {
+        "id": "movie_player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.8293,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": "container",
+        "parentTag": "DIV",
+        "controls": true
+      }
+    },
+    {
+      "name": "youtube-theater-top",
+      "ok": true,
+      "detail": {
+        "id": "movie_player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.8293,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": "container",
+        "parentTag": "DIV",
+        "controls": true
+      }
+    },
+    {
+      "name": "youtube-theater-width",
+      "ok": true,
+      "detail": {
+        "id": "movie_player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.8293,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": "container",
+        "parentTag": "DIV",
+        "controls": true
+      }
+    },
+    {
+      "name": "youtube-theater-height",
+      "ok": true,
+      "detail": {
+        "id": "movie_player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.8293,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": "container",
+        "parentTag": "DIV",
+        "controls": true
+      }
+    },
+    {
+      "name": "youtube-theater-fixed",
+      "ok": true,
+      "detail": "fixed"
+    },
+    {
+      "name": "youtube-theater-playing",
+      "ok": true,
+      "detail": {
+        "id": "movie_player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.8293,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": "container",
+        "parentTag": "DIV",
+        "controls": true
+      }
+    },
+    {
+      "name": "youtube-theater-video-not-shifted-off",
+      "ok": true,
+      "detail": {
+        "top": "0px",
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "control": "yt-controls"
+      }
+    },
+    {
+      "name": "youtube-theater-video-box",
+      "ok": true,
+      "detail": {
+        "top": "0px",
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "control": "yt-controls"
+      }
+    },
+    {
+      "name": "youtube-theater-controls",
+      "ok": true,
+      "detail": {
+        "top": "0px",
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "control": "yt-controls"
+      }
+    },
+    {
+      "name": "youtube-theater-wide-center-blue",
+      "ok": true,
+      "detail": {
+        "w": 1400,
+        "h": 521,
+        "x": 700,
+        "y": 234,
+        "r": 25,
+        "g": 104,
+        "b": 253
+      }
+    },
+    {
+      "name": "youtube-theater-wide-left-black",
+      "ok": true,
+      "detail": {
+        "w": 1400,
+        "h": 521,
+        "x": 17,
+        "y": 260,
+        "r": 0,
+        "g": 0,
+        "b": 0
+      }
+    },
+    {
+      "name": "youtube-theater-wide-top-yellow",
+      "ok": true,
+      "detail": {
+        "w": 1400,
+        "h": 521,
+        "x": 700,
+        "y": 10,
+        "r": 255,
+        "g": 241,
+        "b": 2
+      }
+    },
+    {
+      "name": "youtube-theater-resize-repin",
+      "ok": true,
+      "detail": {
+        "top": "0px",
+        "width": 1400,
+        "vw": 1400
+      }
+    },
+    {
+      "name": "exited-with-esc",
+      "ok": true
+    },
+    {
+      "name": "youtube-theater-parent-restored",
+      "ok": true,
+      "detail": {
+        "parent": "container",
+        "playerStyle": null,
+        "videoStyle": "width: 640px; height: 360px; left: 0px; top: 0px;",
+        "width": 1280,
+        "trap": null,
+        "on": false
+      }
+    },
+    {
+      "name": "youtube-theater-player-style-restored",
+      "ok": true,
+      "detail": {
+        "before": null,
+        "after": null
+      }
+    },
+    {
+      "name": "youtube-theater-video-style-restored",
+      "ok": true,
+      "detail": {
+        "before": "width: 640px; height: 360px; left: 0px; top: 0px;",
+        "after": "width: 640px; height: 360px; left: 0px; top: 0px;"
+      }
+    },
+    {
+      "name": "youtube-theater-trap-restored",
+      "ok": true,
+      "detail": {
+        "parent": "container",
+        "playerStyle": null,
+        "videoStyle": "width: 640px; height: 360px; left: 0px; top: 0px;",
+        "width": 1280,
+        "trap": null,
+        "on": false
+      }
+    },
+    {
+      "name": "youtube-theater-width-restored",
+      "ok": true,
+      "detail": {
+        "before": 1280,
+        "after": 1280
+      }
+    },
+    {
+      "name": "entered-theater",
+      "ok": true,
+      "detail": {
+        "fired": true,
+        "before": 9,
+        "runs": 10,
+        "display": ":99"
+      }
+    },
+    {
+      "name": "x-timeline-picks-playing",
+      "ok": true,
+      "detail": {
+        "playingMax": true,
+        "otherMax": false,
+        "fit": "contain",
+        "paused": false,
+        "parent": true,
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "position": "fixed",
+        "control": "x-controls"
+      }
+    },
+    {
+      "name": "x-timeline-left",
+      "ok": true,
+      "detail": {
+        "playingMax": true,
+        "otherMax": false,
+        "fit": "contain",
+        "paused": false,
+        "parent": true,
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "position": "fixed",
+        "control": "x-controls"
+      }
+    },
+    {
+      "name": "x-timeline-top",
+      "ok": true,
+      "detail": {
+        "playingMax": true,
+        "otherMax": false,
+        "fit": "contain",
+        "paused": false,
+        "parent": true,
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "position": "fixed",
+        "control": "x-controls"
+      }
+    },
+    {
+      "name": "x-timeline-width",
+      "ok": true,
+      "detail": {
+        "playingMax": true,
+        "otherMax": false,
+        "fit": "contain",
+        "paused": false,
+        "parent": true,
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "position": "fixed",
+        "control": "x-controls"
+      }
+    },
+    {
+      "name": "x-timeline-height",
+      "ok": true,
+      "detail": {
+        "playingMax": true,
+        "otherMax": false,
+        "fit": "contain",
+        "paused": false,
+        "parent": true,
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "position": "fixed",
+        "control": "x-controls"
+      }
+    },
+    {
+      "name": "x-timeline-fixed",
+      "ok": true,
+      "detail": "fixed"
+    },
+    {
+      "name": "x-timeline-contain-moved",
+      "ok": true,
+      "detail": {
+        "playingMax": true,
+        "otherMax": false,
+        "fit": "contain",
+        "paused": false,
+        "parent": true,
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "position": "fixed",
+        "control": "x-controls"
+      }
+    },
+    {
+      "name": "x-timeline-controls",
+      "ok": true,
+      "detail": {
+        "playingMax": true,
+        "otherMax": false,
+        "fit": "contain",
+        "paused": false,
+        "parent": true,
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "position": "fixed",
+        "control": "x-controls"
+      }
+    },
+    {
+      "name": "x-scroll-keeps-pin",
+      "ok": true,
+      "detail": {
+        "w": 1280,
+        "h": 721,
+        "vw": 1280,
+        "vh": 721,
+        "time": 1.037,
+        "paused": false
+      }
+    },
+    {
+      "name": "x-scroll-keeps-playing",
+      "ok": true,
+      "detail": {
+        "timeBeforeScroll": 0.8345,
+        "afterScroll": {
+          "w": 1280,
+          "h": 721,
+          "vw": 1280,
+          "vh": 721,
+          "time": 1.037,
+          "paused": false
+        }
+      }
+    },
+    {
+      "name": "x-recycle-reattaches",
+      "ok": true,
+      "detail": {
+        "connected": true,
+        "w": 1280,
+        "h": 721,
+        "vw": 1280,
+        "vh": 721,
+        "paused": false
+      }
+    },
+    {
+      "name": "exited-with-esc",
+      "ok": true
+    },
+    {
+      "name": "x-recycle-exit-clears",
+      "ok": true,
+      "detail": {
+        "on": false,
+        "max": false,
+        "backdrop": false
+      }
+    },
+    {
+      "name": "entered-theater",
+      "ok": true,
+      "detail": {
+        "fired": true,
+        "before": 10,
+        "runs": 11,
+        "display": ":99"
+      }
+    },
+    {
+      "name": "x-status-left",
+      "ok": true,
+      "detail": {
+        "id": "x-playing-player",
+        "left": 0,
+        "top": 0,
+        "width": 1100,
+        "height": 701,
+        "vw": 1100,
+        "vh": 701,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.7256,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": null,
+        "parentTag": "HTML",
+        "controls": true
+      }
+    },
+    {
+      "name": "x-status-top",
+      "ok": true,
+      "detail": {
+        "id": "x-playing-player",
+        "left": 0,
+        "top": 0,
+        "width": 1100,
+        "height": 701,
+        "vw": 1100,
+        "vh": 701,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.7256,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": null,
+        "parentTag": "HTML",
+        "controls": true
+      }
+    },
+    {
+      "name": "x-status-width",
+      "ok": true,
+      "detail": {
+        "id": "x-playing-player",
+        "left": 0,
+        "top": 0,
+        "width": 1100,
+        "height": 701,
+        "vw": 1100,
+        "vh": 701,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.7256,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": null,
+        "parentTag": "HTML",
+        "controls": true
+      }
+    },
+    {
+      "name": "x-status-height",
+      "ok": true,
+      "detail": {
+        "id": "x-playing-player",
+        "left": 0,
+        "top": 0,
+        "width": 1100,
+        "height": 701,
+        "vw": 1100,
+        "vh": 701,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.7256,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": null,
+        "parentTag": "HTML",
+        "controls": true
+      }
+    },
+    {
+      "name": "x-status-fixed",
+      "ok": true,
+      "detail": "fixed"
+    },
+    {
+      "name": "x-status-wide-center-blue",
+      "ok": true,
+      "detail": {
+        "w": 1400,
+        "h": 521,
+        "x": 700,
+        "y": 234,
+        "r": 25,
+        "g": 104,
+        "b": 253
+      }
+    },
+    {
+      "name": "x-status-wide-left-black",
+      "ok": true,
+      "detail": {
+        "w": 1400,
+        "h": 521,
+        "x": 17,
+        "y": 260,
+        "r": 0,
+        "g": 0,
+        "b": 0
+      }
+    },
+    {
+      "name": "x-status-wide-top-yellow",
+      "ok": true,
+      "detail": {
+        "w": 1400,
+        "h": 521,
+        "x": 700,
+        "y": 10,
+        "r": 255,
+        "g": 241,
+        "b": 2
+      }
+    },
+    {
+      "name": "exited-with-esc",
+      "ok": true
+    },
+    {
+      "name": "x-status-player-restored",
+      "ok": true,
+      "detail": {
+        "statusBefore": {
+          "parentId": "tweet-playing",
+          "style": null,
+          "videoStyle": "object-fit: cover; width: 100%; height: 100%; position: absolute;"
+        },
+        "statusAfter": {
+          "parentId": "tweet-playing",
+          "style": null,
+          "videoStyle": "object-fit: cover; width: 100%; height: 100%; position: absolute;",
+          "max": false
+        }
+      }
+    },
+    {
+      "name": "x-status-video-restored",
+      "ok": true,
+      "detail": {
+        "statusBefore": {
+          "parentId": "tweet-playing",
+          "style": null,
+          "videoStyle": "object-fit: cover; width: 100%; height: 100%; position: absolute;"
+        },
+        "statusAfter": {
+          "parentId": "tweet-playing",
+          "style": null,
+          "videoStyle": "object-fit: cover; width: 100%; height: 100%; position: absolute;",
+          "max": false
+        }
+      }
+    },
+    {
+      "name": "entered-theater",
+      "ok": true,
+      "detail": {
+        "fired": true,
+        "before": 11,
+        "runs": 12,
+        "display": ":99"
+      }
+    },
+    {
+      "name": "x-modal-left",
+      "ok": true,
+      "detail": {
+        "id": "x-modal-player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.5715,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": null,
+        "parentTag": "HTML",
+        "controls": true
+      }
+    },
+    {
+      "name": "x-modal-top",
+      "ok": true,
+      "detail": {
+        "id": "x-modal-player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.5715,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": null,
+        "parentTag": "HTML",
+        "controls": true
+      }
+    },
+    {
+      "name": "x-modal-width",
+      "ok": true,
+      "detail": {
+        "id": "x-modal-player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.5715,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": null,
+        "parentTag": "HTML",
+        "controls": true
+      }
+    },
+    {
+      "name": "x-modal-height",
+      "ok": true,
+      "detail": {
+        "id": "x-modal-player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.5715,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": null,
+        "parentTag": "HTML",
+        "controls": true
+      }
+    },
+    {
+      "name": "x-modal-fixed",
+      "ok": true,
+      "detail": "fixed"
+    },
+    {
+      "name": "x-modal-controls",
+      "ok": true,
+      "detail": "x-modal-controls"
+    },
+    {
+      "name": "exited-with-esc",
+      "ok": true
+    },
+    {
+      "name": "entered-theater",
+      "ok": true,
+      "detail": {
+        "fired": true,
+        "before": 12,
+        "runs": 13,
+        "display": ":99"
+      }
+    },
+    {
+      "name": "x-space-left",
+      "ok": true,
+      "detail": {
+        "id": "x-space-player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.5689,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": null,
+        "parentTag": "HTML",
+        "controls": false
+      }
+    },
+    {
+      "name": "x-space-top",
+      "ok": true,
+      "detail": {
+        "id": "x-space-player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.5689,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": null,
+        "parentTag": "HTML",
+        "controls": false
+      }
+    },
+    {
+      "name": "x-space-width",
+      "ok": true,
+      "detail": {
+        "id": "x-space-player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.5689,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": null,
+        "parentTag": "HTML",
+        "controls": false
+      }
+    },
+    {
+      "name": "x-space-height",
+      "ok": true,
+      "detail": {
+        "id": "x-space-player",
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 721,
+        "vw": 1280,
+        "vh": 721,
+        "fit": "contain",
+        "position": "fixed",
+        "paused": false,
+        "time": 0.5689,
+        "src": "http://127.0.0.1:37353/media/wide.mp4",
+        "parentId": null,
+        "parentTag": "HTML",
+        "controls": false
+      }
+    },
+    {
+      "name": "x-space-fixed",
+      "ok": true,
+      "detail": "fixed"
+    },
+    {
+      "name": "x-space-controls",
+      "ok": true,
+      "detail": "x-space-controls"
+    },
+    {
+      "name": "exited-with-esc",
+      "ok": true
     }
   ],
   "shots": [
@@ -1656,12 +2782,20 @@
     "10-shadow-theater.png",
     "11-trapped-theater.png",
     "12-flow-theater.png",
-    "13-bare-theater.png"
+    "13-bare-theater.png",
+    "14-youtube-default.png",
+    "16-youtube-default-wide.png",
+    "15-youtube-theater-mode.png",
+    "17-youtube-theater-wide.png",
+    "18-x-timeline.png",
+    "19-x-status-wide.png",
+    "20-x-modal.png",
+    "21-x-space.png"
   ],
-  "startedAt": "2026-12-08T17:36:03.428Z",
+  "startedAt": "2026-12-09T04:57:23.090Z",
   "logs": [
     "page error: Failed to load resource: the server responded with a status of 404 (File not found)"
   ],
   "ok": true,
-  "finishedAt": "2026-12-08T17:36:10.445Z"
+  "finishedAt": "2026-12-09T04:57:37.805Z"
 }
