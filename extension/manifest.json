@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Video Window",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Make any HTML5 video fill the browser viewport and refit as the window resizes.",
   "minimum_chrome_version": "109",
   "permissions": ["activeTab", "scripting"],

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>X video repro</title>
+  <style>
+    html, body { margin: 0; background: #000; color: #e7e9ea; font-family: system-ui, sans-serif; }
+    header { position: sticky; top: 0; z-index: 5; background: #000; border-bottom: 1px solid #2f3336; padding: 12px 16px; font-weight: 800; }
+    #timeline { height: 520px; overflow: auto; }
+    article[data-testid="tweet"] { padding: 12px 16px; border-bottom: 1px solid #2f3336; }
+    [data-testid="videoComponent"], [data-testid="broadcastPlayer"] {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      overflow: hidden;
+      transform: translateZ(0);
+      background: #000;
+      border-radius: 16px;
+    }
+    [data-testid="videoPlayer"] { position: relative; }
+    .x-ratio { padding-bottom: 56.25%; }
+    .x-abs, .x-layer { position: absolute; inset: 0; }
+    .x-layer { transform: translateZ(0); overflow: hidden; }
+    video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; background: #000;
+    }
+    [data-testid="videoControls"], .space-controls {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+      background: rgba(29, 155, 240, 0.92); color: #fff;
+      font: 700 14px/1 system-ui, sans-serif; padding: 10px 12px;
+    }
+    #viewer {
+      position: fixed; inset: 0; z-index: 20; background: #000;
+      display: none;
+    }
+    body[data-surface="modal"] #timeline { display: none; }
+    body[data-surface="modal"] #viewer { display: block; }
+    body[data-surface="modal"] [data-testid="videoComponent"] { max-width: none; width: 70%; margin: 8vh auto; }
+    body[data-surface="status"] #timeline { height: auto; overflow: visible; }
+    body[data-surface="space"] #timeline { display: none; }
+    #space { display: none; padding: 24px; }
+    body[data-surface="space"] #space { display: block; }
+    [data-testid="broadcastPlayer"] { max-width: 860px; }
+    .spacer { height: 900px; }
+  </style>
+</head>
+<body>
+  <header id="x-header">X HOME</header>
+  <div id="timeline">
+    <article data-testid="tweet" id="tweet-paused">
+      <div data-testid="videoComponent">
+        <div data-testid="videoPlayer">
+          <div class="x-ratio"></div>
+          <div class="x-abs"><div class="x-layer">
+            <video id="x-paused-large" src="media/small.mp4" muted playsinline preload="auto" width="640" height="480"></video>
+          </div></div>
+        </div>
+        <div data-testid="videoControls">PAUSED LARGE</div>
+      </div>
+    </article>
+    <article data-testid="tweet" id="tweet-playing">
+      <div data-testid="videoComponent" id="x-playing-player">
+        <div data-testid="videoPlayer">
+          <div class="x-ratio"></div>
+          <div class="x-abs"><div class="x-layer">
+            <video id="x-playing" src="media/wide.mp4" autoplay muted loop playsinline preload="auto" style="object-fit: cover; width: 100%; height: 100%; position: absolute;"></video>
+          </div></div>
+        </div>
+        <div data-testid="videoControls" id="x-controls">X CONTROLS</div>
+      </div>
+    </article>
+    <article data-testid="tweet" id="tweet-small">
+      <div data-testid="videoComponent" style="max-width: 240px;">
+        <div data-testid="videoPlayer">
+          <div class="x-ratio"></div>
+          <div class="x-abs"><div class="x-layer">
+            <video id="x-paused-small" src="media/wide.mp4" muted playsinline preload="auto"></video>
+          </div></div>
+        </div>
+        <div data-testid="videoControls">PAUSED SMALL</div>
+      </div>
+    </article>
+    <div class="spacer" id="timeline-end">END OF TIMELINE</div>
+  </div>
+  <div id="viewer" role="dialog" aria-label="Media">
+    <div data-testid="videoComponent" id="x-modal-player">
+      <div data-testid="videoPlayer">
+        <div class="x-ratio"></div>
+        <div class="x-abs"><div class="x-layer">
+          <video id="x-modal" src="media/wide.mp4" autoplay muted loop playsinline preload="auto" style="object-fit: contain;"></video>
+        </div></div>
+      </div>
+      <div data-testid="videoControls" id="x-modal-controls">MODAL CONTROLS</div>
+    </div>
+  </div>
+  <div id="space">
+    <div data-testid="broadcastPlayer" id="x-space-player">
+      <div class="x-ratio"></div>
+      <div class="x-abs"><div class="x-layer">
+        <video id="x-space" src="media/wide.mp4" autoplay muted loop playsinline preload="auto"></video>
+      </div></div>
+      <div class="space-controls" id="x-space-controls">LIVE SPACE</div>
+    </div>
+  </div>
+  <script>
+    const surface = new URLSearchParams(location.search).get("surface") || "timeline";
+    document.body.dataset.surface = surface;
+    document.getElementById("x-header").textContent = surface === "timeline" ? "X HOME" : surface === "status" ? "X STATUS" : surface === "modal" ? "X MEDIA" : "X SPACE";
+    const playing = document.getElementById("x-playing");
+    const modal = document.getElementById("x-modal");
+    const space = document.getElementById("x-space");
+    playing.play().catch(() => {});
+    if (surface === "modal") modal.play().catch(() => {});
+    if (surface === "space") space.play().catch(() => {});
+    if (surface === "status") {
+      document.getElementById("tweet-paused").remove();
+      document.getElementById("tweet-small").remove();
+      document.getElementById("timeline").style.height = "auto";
+      document.getElementById("timeline").style.overflow = "visible";
+    }
+    // X rewrites the active video's inline style after resize, including object-fit: cover.
+    window.addEventListener("resize", () => {
+      if (!document.documentElement.classList.contains("vw-on")) return;
+      const active = document.querySelector("video");
+      const pinned = [...document.querySelectorAll("video")].find((video) => video.closest(".vw-max"));
+      const video = pinned || active;
+      if (!video) return;
+      requestAnimationFrame(() => {
+        if (!document.documentElement.classList.contains("vw-on")) return;
+        video.style.cssText = "position: absolute; width: 200px; height: 112px; object-fit: cover; top: 0; left: 0;";
+      });
+    });
+  </script>
+</body>
+</html>

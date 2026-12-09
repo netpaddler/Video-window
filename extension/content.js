@@ -29,6 +29,11 @@
       kind: null,
       flow: false,
       youtube: false,
+      x: false,
+      closing: false,
+      detachObserver: null,
+      srcObserver: null,
+      releaseGuards: null,
       style: null,
       htmlStyle: null,
       controls: null,
@@ -113,12 +118,17 @@
 
   function deactivate() {
     if (!state.active && !state.target) return { ok: true, was: false };
+    state.closing = true;
     const scrollX = state.scrollX;
     const scrollY = state.scrollY;
     const video = state.video;
     const controlsTouched = state.controlsTouched;
     const controls = state.controls;
+    const orphaned = Boolean(state.x && state.moved && !state.placeholder?.parentNode?.isConnected);
 
+    state.detachObserver?.disconnect();
+    state.srcObserver?.disconnect();
+    state.releaseGuards?.();
     state.observer?.disconnect();
     state.resizeObserver?.disconnect();
     if (state.onResize) {
@@ -139,7 +149,12 @@
       target.classList.remove("vw-max", "vw-max-box", "vw-max-flow", "vw-max-video");
       dropEmptyClass(target);
       restoreStyle(target, state.style);
-      if (state.moved && state.placeholder?.parentNode) {
+      if (orphaned) {
+        // The timeline cell was recycled. Putting the node back into a
+        // detached tree would leave it off-screen; dropping it avoids a
+        // player stuck over the page. X mounts a fresh video if you scroll back.
+        target.remove();
+      } else if (state.moved && state.placeholder?.parentNode) {
         state.placeholder.parentNode.insertBefore(target, state.placeholder);
       }
     }
@@ -172,10 +187,10 @@
     const scrollY = window.scrollY;
     const wasPlaying = Boolean(video && !video.paused && !video.ended);
     const youtube = isYouTubePlayer(target);
-    // YouTube lays the picture out with absolute pixel geometry. Flexing
-    // #movie_player collapses .html5-video-container and the black player
-    // chrome is all that remains.
-    const flow = !youtube && kind === "video" && target !== video && hasInFlowChrome(target, video);
+    const x = isXPlayer(target);
+    // YouTube and X lay the picture out with absolute geometry. Flexing those
+    // players collapses the video box and leaves a black (or cropped) shell.
+    const flow = !youtube && !x && kind === "video" && target !== video && hasInFlowChrome(target, video);
 
     state.htmlStyle = document.documentElement.getAttribute("style");
     document.documentElement.classList.add("vw-on");
@@ -213,6 +228,7 @@
     state.kind = kind;
     state.flow = flow;
     state.youtube = youtube;
+    state.x = x;
     state.style = style;
     state.controls = controls;
     state.controlsTouched = controlsTouched;
@@ -229,6 +245,7 @@
     // inline top/width. Re-pin after that write.
     window.dispatchEvent(new Event("resize"));
     requestAnimationFrame(() => reveal(target));
+    if (x && video) armXGuards(video, target);
     if (wasPlaying && video.paused) video.play().catch(() => {});
   }
 
@@ -236,11 +253,74 @@
     return target instanceof Element && Boolean(target.matches?.("#movie_player, .html5-video-player"));
   }
 
+  function isXPlayer(target) {
+    return (
+      target instanceof Element &&
+      Boolean(
+        target.matches?.(
+          "[data-testid='videoComponent'], [data-testid='videoPlayer'], [data-testid='broadcastPlayer']"
+        )
+      )
+    );
+  }
+
+  function armXGuards(video, target) {
+    const originalPause = video.pause.bind(video);
+    let userGesture = false;
+    const onPointer = () => {
+      userGesture = true;
+      setTimeout(() => {
+        userGesture = false;
+      }, 600);
+    };
+    target.addEventListener("pointerdown", onPointer, true);
+    const onPause = () => {
+      if (!state.active || state.closing || state.video !== video || userGesture) return;
+      // Virtualized tweets unmount as you scroll and their cleanup pauses the
+      // element. Resume only for that case so the on-screen pause control still works.
+      const home = state.placeholder?.parentNode;
+      if (state.moved && home && !home.isConnected) video.play().catch(() => {});
+    };
+    video.addEventListener("pause", onPause, true);
+    video.pause = function guardedPause() {
+      if (state.active && !state.closing && state.video === video && !userGesture) {
+        const home = state.placeholder?.parentNode;
+        if (state.moved && home && !home.isConnected) return;
+      }
+      return originalPause();
+    };
+    const savedSrc = video.currentSrc || video.getAttribute("src") || video.src;
+    state.srcObserver = new MutationObserver(() => {
+      if (!state.active || state.closing || !savedSrc) return;
+      if (!video.getAttribute("src") && !video.currentSrc) {
+        video.setAttribute("src", savedSrc);
+        video.play().catch(() => {});
+      }
+    });
+    state.srcObserver.observe(video, { attributes: true, attributeFilter: ["src"] });
+    const detachObserver = new MutationObserver(() => {
+      if (!state.active || state.closing || state.target !== target) return;
+      if (!target.isConnected) {
+        document.documentElement.appendChild(target);
+        reveal(target);
+      }
+    });
+    detachObserver.observe(document.documentElement, { childList: true, subtree: true });
+    state.detachObserver = detachObserver;
+    state.releaseGuards = () => {
+      video.pause = originalPause;
+      video.removeEventListener("pause", onPause, true);
+      target.removeEventListener("pointerdown", onPointer, true);
+    };
+  }
+
   function reveal(target) {
     if (!state.active || state.target !== target) return;
+    // Pull X's player out of the virtualized tweet before a scroll recycles it.
+    if (state.x && !state.moved) moveToRoot(target);
     enforceTarget(target, state.flow);
     for (const fill of state.fills) applyFill(fill.el, state.flow);
-    if (state.youtube && state.video) pinYouTubeVideo(state.video, target);
+    if ((state.youtube || state.x) && state.video) pinYouTubeVideo(state.video, target);
     else if (state.inner) styleInnerVideo(state.inner.el, state.flow);
     if (!coversViewport(target)) moveToRoot(target);
     // A fixed player can still paint under the backdrop when an ancestor
@@ -258,7 +338,7 @@
     state.moved = true;
     enforceTarget(target, state.flow);
     for (const fill of state.fills) applyFill(fill.el, state.flow);
-    if (state.youtube && state.video) pinYouTubeVideo(state.video, target);
+    if ((state.youtube || state.x) && state.video) pinYouTubeVideo(state.video, target);
   }
 
   function enforceTarget(el, flow) {
@@ -371,6 +451,11 @@
     setImportant(el, "margin-right", "0px");
     setImportant(el, "margin-bottom", "0px");
     setImportant(el, "margin-left", "0px");
+    setImportant(el, "padding-top", "0px");
+    setImportant(el, "padding-right", "0px");
+    setImportant(el, "padding-bottom", "0px");
+    setImportant(el, "padding-left", "0px");
+    setImportant(el, "transform", "none");
     // YouTube's container is overflow:hidden and often height:0 until the
     // player script runs. A hidden overflow plus a collapsed box clips the
     // video completely, which is the black watch page.
@@ -644,6 +729,8 @@
   }
 
   function chooseTarget(video) {
+    const xRoot = xPlayerRoot(video);
+    if (xRoot) return xRoot;
     const known = closestMatching(video, KNOWN_PLAYER);
     // A known player is the right target even when YouTube theater mode has
     // already stretched it across the viewport. Rejecting it as "the whole
@@ -668,6 +755,16 @@
       depth += 1;
     }
     return best;
+  }
+
+  function xPlayerRoot(video) {
+    // videoComponent wraps videoPlayer and the control bar. The inner
+    // videoPlayer is only the picture; taking it alone hides X's controls.
+    const broadcast = closestMatching(video, ["[data-testid='broadcastPlayer']"]);
+    if (broadcast) return broadcast;
+    const component = closestMatching(video, ["[data-testid='videoComponent']"]);
+    if (component) return component;
+    return closestMatching(video, ["[data-testid='videoPlayer']"]);
   }
 
   function closestMatching(node, selectors) {
